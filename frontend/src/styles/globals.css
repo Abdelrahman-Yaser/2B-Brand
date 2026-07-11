@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream-bg: #FAF5E8;
+  --cream-light: #FDFBF5;
+  --gold: #D4A017;
+  --gold-light: #F0C040;
+  --beige: #EDE0C8;
+  --text-dark: #2C2420;
+  --text-muted: #7C6840;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-light);
+  color: var(--text-dark);
+  font-family: 'Tajawal', system-ui, sans-serif;
+  direction: rtl;
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FAF5E8; }
+::-webkit-scrollbar-thumb { background: #D4B87A; border-radius: 3px; }
+
+/* Gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4A017, transparent);
+}
+
+/* Luxury button */
+.btn-luxury {
+  @apply bg-gold-500 text-cream-50 px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
+}
+.btn-luxury:hover {
+  @apply bg-gold-600 shadow-lg;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  @apply border border-gold-500 text-gold-500 px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
+}
+.btn-outline:hover {
+  @apply bg-gold-500 text-cream-50;
+}
+
+/* Product card hover */
+.product-card {
+  @apply transition-all duration-500;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Animations */
+.animate-fade-up {
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
