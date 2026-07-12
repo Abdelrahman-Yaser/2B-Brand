@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -21,54 +21,55 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title="LUXE | كوتشي وملابس رجالي وحريمي في مصر"
-        description="تسوق أحدث كوتشي وتيشرتات وبناطيل رجالي وحريمي من متجر LUXE. جودة عالية وأسعار منافسة مع توصيل سريع لكل مصر."
+        title=" | كوتشي وملابس رجالي وحريمي في مصر"
+        description="تسوق أحدث كوتشي وتيشرتات وبناطيل رجالي وحريمي من متجر 2B. جودة عالية وأسعار منافسة مع توصيل سريع لكل مصر."
         url="/"
         schemaJson={[buildOrganizationSchema(), buildWebsiteSchema()]}
       />
     <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-dark-900">
+{/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
         {/* Background texture */}
         <div className="absolute inset-0"
           style={{
-            backgroundImage: 'radial-gradient(ellipse at 20% 50%, rgba(212,160,23,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(212,184,122,0.05) 0%, transparent 50%)'
+            backgroundImage: 'radial-gradient(ellipse at 20% 50%, rgba(212,160,23,0.06) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(212,184,122,0.04) 0%, transparent 50%)'
           }}
         />
 
         {/* Decorative lines */}
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-600/30 to-transparent" />
-        <div className="absolute left-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-cream-300/10 to-transparent" />
-        <div className="absolute right-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-cream-300/10 to-transparent" />
+        <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
+        <div className="absolute left-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-dark-800/10 to-transparent" />
+        <div className="absolute right-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-dark-800/10 to-transparent" />
 
         <div className="relative text-center px-6 max-w-4xl mx-auto">
-          <p className="text-gold-400 text-xs tracking-[0.5em] uppercase mb-6 animate-fade-up">
+          <p className="text-gold-600 text-xs tracking-[0.5em] uppercase mb-6 animate-fade-up">
             ✦ New Collection 2025 ✦
           </p>
-          <h1 className="font-display text-6xl md:text-8xl text-cream-100 font-bold tracking-wider mb-6 animate-fade-up delay-100">
-            LUXE
+          <h1 className="font-display text-6xl md:text-8xl text-dark-900 font-bold tracking-wider mb-6 animate-fade-up delay-100">
+            2B
           </h1>
           <div className="gold-divider my-6 animate-fade-up delay-200" />
-          <p className="text-cream-400 text-lg md:text-xl tracking-wide mb-4 animate-fade-up delay-200">
+          <p className="text-dark-700 text-lg md:text-xl tracking-wide mb-4 animate-fade-up delay-200">
             ستايل راقي بأسعار تناسبك
           </p>
-          <p className="text-beige-500 text-sm tracking-widest mb-10 animate-fade-up delay-300">
+          <p className="text-beige-600 text-sm tracking-widest mb-10 animate-fade-up delay-300">
             كوتشي · تيشرتات · بناطيل — رجالي وحريمي
           </p>
           <div className="flex gap-4 justify-center flex-wrap animate-fade-up delay-400">
             <Link href="/products?gender=men" className="btn-luxury">
               رجالي
             </Link>
-            <Link href="/products?gender=women" className="btn-outline text-cream-300 border-cream-300 hover:text-dark-800">
+            <Link href="/products?gender=women" className="btn-outline text-dark-800 border-dark-800 hover:text-cream-50">
               حريمي
             </Link>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-cream-600">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-beige-500">
           <span className="text-xs tracking-widest">SCROLL</span>
-          <div className="w-px h-8 bg-gradient-to-b from-cream-600 to-transparent animate-pulse" />
+          <div className="w-px h-8 bg-gradient-to-b from-beige-500 to-transparent animate-pulse" />
         </div>
       </section>
 
@@ -136,12 +137,13 @@ export default function HomePage() {
       </section>
 
       {/* Brand strip */}
-      <section className="bg-dark-900 py-16">
+   {/* Brand strip */}
+      <section className="bg-white py-16 border-t border-cream-200">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="font-display text-2xl text-gold-400 tracking-wider mb-4">
-            ✦ LUXE ✦
+          <p className="font-display text-2xl text-gold-600 tracking-wider mb-4">
+            ✦  ✦
           </p>
-          <p className="text-cream-500 text-sm tracking-widest">
+          <p className="text-beige-600 text-sm tracking-widest">
             جودة عالية · توصيل سريع · إرجاع مجاني خلال ١٤ يوم
           </p>
           <div className="gold-divider mt-8" />

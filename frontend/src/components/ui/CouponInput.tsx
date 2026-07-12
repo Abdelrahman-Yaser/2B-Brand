@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState } from 'react';
 import { Tag, X, Loader2, CheckCircle } from 'lucide-react';
 import { couponsApi } from '../../lib/api';
@@ -90,7 +90,7 @@ export default function CouponInput({ cartTotal, productIds = [], onApply, appli
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             onKeyDown={(e) => e.key === 'Enter' && handleApply()}
-            placeholder="مثال: LUXE20"
+            placeholder="مثال: 2B20"
             maxLength={50}
             className="w-full border border-cream-300 bg-white pr-9 pl-4 py-2.5 text-sm font-mono tracking-widest focus:outline-none focus:border-gold-400 uppercase transition-colors"
           />

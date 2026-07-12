@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { useWishlistStore, useAuthStore } from '../../lib/store';

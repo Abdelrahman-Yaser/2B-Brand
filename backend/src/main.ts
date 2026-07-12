@@ -16,8 +16,8 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   const config = new DocumentBuilder()
-    .setTitle('2B API')
-    .setDescription('2B Fashion Store API — كوتشي | تيشرتات | بناطيل')
+    .setTitle(' API')
+    .setDescription(' Fashion Store API — كوتشي | تيشرتات | بناطيل')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
@@ -27,7 +27,7 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3001;
   await app.listen(port);
-  console.log(`\n✦ 2B Backend running on http://localhost:${port}`);
+  console.log(`\n✦  Backend running on http://localhost:${port}`);
   console.log(`✦ Swagger docs: http://localhost:${port}/api/docs\n`);
 }
 

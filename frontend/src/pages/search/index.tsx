@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState, useEffect, useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import SeoHead from '../../components/seo/SeoHead';
@@ -29,7 +29,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <SeoHead title="بحث المنتجات | LUXE" description="ابحث عن كوتشي، تيشرتات، وبناطيل رجالي وحريمي في متجر LUXE." url="/search" noindex={true} />
+      <SeoHead title="بحث المنتجات | 2B" description="ابحث عن كوتشي، تيشرتات، وبناطيل رجالي وحريمي في متجر 2B." url="/search" noindex={true} />
     <main className="min-h-screen bg-cream-50 pt-28 pb-16">
       <div className="max-w-2xl mx-auto px-6">
         <div className="text-center mb-10">
@@ -110,5 +110,6 @@ export default function SearchPage() {
         )}
       </div>
     </main>
+    </>
   );
 }

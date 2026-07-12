@@ -1,6 +1,6 @@
-'use client';
+ 
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/';
+import { useSearchParams } from 'next/navigation';
 import { Filter, X } from 'lucide-react';
 import SeoHead from '../../components/seo/SeoHead';
 import ProductCard from '../../components/product/ProductCard';
@@ -67,15 +67,15 @@ export default function ProductsPage() {
   return (
     <>
       <SeoHead
-        title={`${pageTitle} | LUXE Fashion Store`}
-        description={`تسوق ${pageTitle} من متجر LUXE. أجود الماركات في كوتشي، تيشرتات، وبناطيل رجالي وحريمي. توصيل سريع لمصر.`}
+        title={`${pageTitle} |  Fashion Store`}
+        description={`تسوق ${pageTitle} من متجر 2B. أجود الماركات في كوتشي، تيشرتات، وبناطيل رجالي وحريمي. توصيل سريع لمصر.`}
         url={`/products${filters.gender ? `?gender=${filters.gender}` : filters.type ? `?type=${filters.type}` : ''}`}
       />
     <main className="min-h-screen bg-cream-50 pt-28 pb-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="border-b border-cream-200 pb-6 mb-8">
-          <p className="text-gold-500 text-xs tracking-[0.4em] uppercase mb-2">LUXE Store</p>
+          <p className="text-gold-500 text-xs tracking-[0.4em] uppercase mb-2"> Store</p>
           <div className="flex items-end justify-between">
             <h1 className="font-display text-3xl text-dark-800">{pageTitle}</h1>
             <p className="text-beige-500 text-sm">{total} منتج</p>

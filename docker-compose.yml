@@ -3,36 +3,36 @@ version: '3.8'
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: luxe_postgres
+    container_name: 2B_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: luxe_user
-      POSTGRES_PASSWORD: luxe_pass
-      POSTGRES_DB: luxe_db
+      POSTGRES_USER: 2B_user
+      POSTGRES_PASSWORD: 2B_pass
+      POSTGRES_DB: 2B_db
     ports:
       - '5432:5432'
     volumes:
-      - luxe_pgdata:/var/lib/postgresql/data
+      - 2B_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U luxe_user -d luxe_db']
+      test: ['CMD-SHELL', 'pg_isready -U 2B_user -d 2B_db']
       interval: 10s
       timeout: 5s
       retries: 5
 
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: luxe_pgadmin
+    container_name: 2B_pgadmin
     restart: unless-stopped
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@luxe.com
-      PGADMIN_DEFAULT_PASSWORD: luxe_admin
+      PGADMIN_DEFAULT_EMAIL: admin@2B.com
+      PGADMIN_DEFAULT_PASSWORD: 2B_admin
     ports:
       - '5050:80'
     depends_on:
       - postgres
     volumes:
-      - luxe_pgadmin:/var/lib/pgadmin
+      - 2B_pgadmin:/var/lib/pgadmin
 
 volumes:
-  luxe_pgdata:
-  luxe_pgadmin:
+  2B_pgdata:
+  2B_pgadmin:

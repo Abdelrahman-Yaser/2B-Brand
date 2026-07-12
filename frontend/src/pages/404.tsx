@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function NotFound() {
   return (
     <>
-      <SeoHead title="الصفحة غير موجودة | LUXE" noindex={true} />
+      <SeoHead title="الصفحة غير موجودة | 2B" noindex={true} />
     <main className="min-h-screen bg-cream-50 flex items-center justify-center">
       <div className="text-center px-6">
         <p className="font-display text-8xl text-cream-200 font-bold">404</p>

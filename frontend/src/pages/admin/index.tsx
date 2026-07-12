@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Plus, Edit2, Trash2, Package, ShoppingBag, TrendingUp, Users } from 'lucide-react';
@@ -264,7 +264,7 @@ export default function AdminPage() {
                   value={form.images}
                   onChange={(urls) => setForm(f => ({ ...f, images: urls }))}
                   maxImages={5}
-                  folder="luxe/products"
+                  folder="2B/products"
                 />
               </div>
 

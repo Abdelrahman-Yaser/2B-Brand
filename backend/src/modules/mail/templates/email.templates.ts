@@ -1,4 +1,4 @@
-// Shared base layout for all 2B emails
+// Shared base layout for all  emails
 export const baseTemplate = (content: string, previewText: string = '') => `
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -61,7 +61,7 @@ export const baseTemplate = (content: string, previewText: string = '') => `
       <!-- Footer -->
       <div class="footer">
         <p>
-          © 2025 2B Fashion Store · جميع الحقوق محفوظة<br/>
+          © 2025  Fashion Store · جميع الحقوق محفوظة<br/>
           توصيل مجاني فوق ٥٠٠ ج.م ✦ إرجاع خلال ١٤ يوم<br/>
           <a href="#">سياسة الإرجاع</a> · <a href="#">تواصل معنا</a>
         </p>
@@ -258,4 +258,4 @@ export const welcomeTemplate = (userName: string) =>
     </div>
 
     <a href="${process.env.FRONTEND_URL}/products" class="btn">ابدأ التسوق ✦</a>
-  `, `أهلاً ${userName} في 2B Fashion Store`);
+  `, `أهلاً ${userName} في  Fashion Store`);

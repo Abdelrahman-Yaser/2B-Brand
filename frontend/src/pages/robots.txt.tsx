@@ -1,11 +1,11 @@
 import { GetServerSideProps } from 'next';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://luxe-store.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://2B-store.com';
 
 function RobotsPage() { return null; }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const robots = `# LUXE Fashion Store — robots.txt
+  const robots = `#  Fashion Store — robots.txt
 User-agent: *
 Allow: /
 

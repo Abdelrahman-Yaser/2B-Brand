@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState, useEffect } from 'react';
 import { CheckCircle, XCircle, Trash2, Star } from 'lucide-react';
 import api from '../../lib/api';

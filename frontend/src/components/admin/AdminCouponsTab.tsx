@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, ToggleLeft, ToggleRight, Tag, Copy, X } from 'lucide-react';
 import { couponsApi } from '../../lib/api';
@@ -233,7 +233,7 @@ export default function AdminCouponsTab() {
               <div className="grid grid-cols-2 gap-4">
                 <Field label="كود الخصم *">
                   <Input value={form.code} onChange={(e: any) => setForm(f => ({ ...f, code: e.target.value.toUpperCase() }))}
-                    placeholder="LUXE20" className="font-mono tracking-widest" />
+                    placeholder="2B20" className="font-mono tracking-widest" />
                 </Field>
                 <Field label="الوصف (اختياري)">
                   <Input value={form.descriptionAr} onChange={(e: any) => setForm(f => ({ ...f, descriptionAr: e.target.value }))}

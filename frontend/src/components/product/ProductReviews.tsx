@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState, useEffect } from 'react';
 import { ThumbsUp, Pencil, Trash2, Loader2 } from 'lucide-react';
 import StarRating from '../ui/StarRating';

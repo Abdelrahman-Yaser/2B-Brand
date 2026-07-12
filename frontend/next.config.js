@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  optimizeFonts: false, // تم إضافة هذا السطر لتعطيل محاولة تحسين الخطوط التلقائية
 
   images: {
     domains: ['localhost', 'res.cloudinary.com', 'images.unsplash.com'],
@@ -10,10 +9,9 @@ const nextConfig = {
 
   env: {
     NEXT_PUBLIC_API_URL:  process.env.NEXT_PUBLIC_API_URL  || 'http://localhost:3001/api',
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://luxe-store.com',
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://2B-store.com',
   },
 
-  // Security headers (important for SEO trust signals)
   async headers() {
     return [
       {
@@ -26,37 +24,18 @@ const nextConfig = {
           { key: 'Permissions-Policy',         value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
-      // Cache static assets aggressively
       {
         source: '/_next/static/(.*)',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
-      {
-        source: '/(.*)\\.(jpg|jpeg|png|svg|ico|webp|avif|woff2)',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }],
-      },
     ];
   },
 
-  // Redirects
   async redirects() {
     return [
-      // Redirect old /products/sneakers → new filter URL
-      {
-        source:      '/sneakers',
-        destination: '/products?type=sneakers',
-        permanent:   true,
-      },
-      {
-        source:      '/men',
-        destination: '/products?gender=men',
-        permanent:   true,
-      },
-      {
-        source:      '/women',
-        destination: '/products?gender=women',
-        permanent:   true,
-      },
+      { source: '/sneakers', destination: '/products?type=sneakers', permanent: true },
+      { source: '/men',      destination: '/products?gender=men',    permanent: true },
+      { source: '/women',    destination: '/products?gender=women',  permanent: true },
     ];
   },
 };

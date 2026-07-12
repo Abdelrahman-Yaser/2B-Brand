@@ -7,7 +7,7 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
-    const token = localStorage.getItem('luxe_token');
+    const token = localStorage.getItem('2B_token');
     if (token) config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -18,8 +18,8 @@ api.interceptors.response.use(
   (err) => {
     if (err.response?.status === 401 && typeof window !== 'undefined') {
       const isAuthPage = window.location.pathname.startsWith('/auth');
-      localStorage.removeItem('luxe_token');
-      localStorage.removeItem('luxe_user');
+      localStorage.removeItem('2B_token');
+      localStorage.removeItem('2B_user');
       if (!isAuthPage) {
         window.location.href = '/auth/login';
       }

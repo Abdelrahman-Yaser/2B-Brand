@@ -1,4 +1,4 @@
-'use client';
+ 
 import { X, ShoppingBag, Trash2, Plus, Minus } from 'lucide-react';
 import Link from 'next/link';
 import { useCartStore } from '../../lib/store';

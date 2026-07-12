@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import {
@@ -361,6 +361,7 @@ export default function AnalyticsDashboard() {
         )}
       </div>
     </main>
+       </AdminGuard>
   );
 }
 

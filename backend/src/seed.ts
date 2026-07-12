@@ -28,7 +28,7 @@ async function seed() {
   const adminExists = await userRepo.findOne({ where: { email: 'admin@2B.com' } });
   if (!adminExists) {
     const admin = userRepo.create({
-      name: '2B Admin',
+      name: ' Admin',
       email: 'admin@2B.com',
       password: await bcrypt.hash('admin123456', 12),
       role: UserRole.ADMIN,
@@ -135,7 +135,7 @@ async function seed() {
     console.log('✅ Sample products seeded');
   }
 
-  console.log('\n✦ 2B database seeded successfully!\n');
+  console.log('\n✦  database seeded successfully!\n');
   await app.close();
 }
 

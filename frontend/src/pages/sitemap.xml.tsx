@@ -1,6 +1,6 @@
 import { GetServerSideProps } from 'next';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://luxe-store.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://2B-store.com';
 const API_URL  = process.env.NEXT_PUBLIC_API_URL  || 'http://localhost:3001/api';
 
 function buildSitemap(urls: { loc: string; lastmod?: string; changefreq?: string; priority?: number }[]) {

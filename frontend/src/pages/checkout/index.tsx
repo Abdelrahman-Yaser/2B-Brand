@@ -1,4 +1,3 @@
-'use client';
 import { useState } from 'react';
 import Link from 'next/link';
 import { CreditCard, Smartphone, ShieldCheck, Lock } from 'lucide-react';
@@ -14,7 +13,7 @@ export default function CheckoutPage() {
   const { items, totalPrice } = useCartStore();
   const { user } = useAuthStore();
   const [step, setStep] = useState<1 | 2>(1);
-  const [form, setForm] = useState({ shippingAddress: '', phone: user?.phone || '', notes: '' });
+  const [form, setForm] = useState({ shippingAddress: '', phone: '', notes: '' });
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
   const [loading, setLoading] = useState(false);
   const [createdOrderId, setCreatedOrderId] = useState('');
@@ -62,7 +61,10 @@ export default function CheckoutPage() {
     setLoading(true);
     try {
       const res = await api.post('/payment/initiate', { orderId: createdOrderId, method: paymentMethod });
-      window.location.href = res.data.paymentUrl;
+      // 👈 تم التعديل هنا لمنع الـ Reload
+      if (res.data.paymentUrl) {
+        window.location.replace(res.data.paymentUrl); 
+      }
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'فيه مشكلة في الدفع');
     } finally { setLoading(false); }

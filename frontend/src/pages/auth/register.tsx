@@ -1,4 +1,4 @@
-// 'use client';
+//  
 import { useState } from 'react';
 import Link from 'next/link';
 import SeoHead from '../../components/seo/SeoHead';
@@ -25,11 +25,11 @@ export default function RegisterPage() {
 
   return (
     <>
-      <SeoHead title="إنشاء حساب | LUXE" description="أنشئ حسابك الآن واستمتع بأفضل تجربة تسوق في مصر" url="/auth/register" noindex={true} />
+      <SeoHead title="إنشاء حساب | 2B" description="أنشئ حسابك الآن واستمتع بأفضل تجربة تسوق في مصر" url="/auth/register" noindex={true} />
     <main className="min-h-screen bg-cream-50 flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-sm">
         <div className="text-center mb-10">
-          <Link href="/" className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">LUXE</Link>
+          <Link href="/" className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">2B</Link>
           <div className="gold-divider mt-4 mb-6" />
           <h1 className="text-xl font-medium text-dark-700">إنشاء حساب جديد</h1>
         </div>

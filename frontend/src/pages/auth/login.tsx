@@ -1,4 +1,4 @@
-// 'use client';
+//  
 // import { useState } from 'react';
 // import Link from 'next/link';
 // import SeoHead from '../../components/seo/SeoHead';
@@ -20,7 +20,7 @@
 //     e.preventDefault();
 //     try {
 //       await login(form.email, form.password);
-//       toast.success('أهلاً بك في LUXE ✦');
+//       toast.success('أهلاً بك في  ✦');
 //       router.push(redirect);
 //     } catch (err: any) {
 //       toast.error(err.response?.data?.message || 'حدث خطأ');
@@ -29,12 +29,12 @@
 
 //   return (
 //     <>
-//       <SeoHead title="تسجيل الدخول | LUXE" description="سجل دخولك في متجر LUXE Fashion Store" url="/auth/login" noindex={true} />
+//       <SeoHead title="تسجيل الدخول | 2B" description="سجل دخولك في متجر  Fashion Store" url="/auth/login" noindex={true} />
 //     <main className="min-h-screen bg-cream-50 flex items-center justify-center px-6">
 //         <div className="w-full max-w-sm">
 //         <div className="text-center mb-10">
 //           <Link href="/" className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">
-//             LUXE
+//             2B
 //           </Link>
 //           <div className="gold-divider mt-4 mb-6" />
 //           <h1 className="text-xl font-medium text-dark-700">تسجيل الدخول</h1>
@@ -110,7 +110,7 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       await login(form.email, form.password);
-      toast.success('أهلاً بك في LUXE ✦');
+      toast.success('أهلاً بك في  ✦');
       router.push(redirect); // التوجيه سيتم بسلاسة الآن
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'حدث خطأ');
@@ -119,12 +119,12 @@ export default function LoginPage() {
 
   return (
     <>
-      <SeoHead title="تسجيل الدخول | LUXE" description="سجل دخولك في متجر LUXE Fashion Store" url="/auth/login" noindex={true} />
+      <SeoHead title="تسجيل الدخول | 2B" description="سجل دخولك في متجر  Fashion Store" url="/auth/login" noindex={true} />
       <main className="min-h-screen bg-cream-50 flex items-center justify-center px-6">
         <div className="w-full max-w-sm">
           <div className="text-center mb-10">
             <Link href="/" className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">
-              LUXE
+              2B
             </Link>
             <div className="gold-divider mt-4 mb-6" />
             <h1 className="text-xl font-medium text-dark-700">تسجيل الدخول</h1>

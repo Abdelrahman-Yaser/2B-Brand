@@ -1,5 +1,6 @@
 import type { AppProps } from 'next/app';
 import { Toaster } from 'react-hot-toast';
+// @ts-ignore: allow importing global css without type declarations
 import '../styles/globals.css';
 import Navbar from '../components/layout/Navbar';
 import CartSidebar from '../components/cart/CartSidebar';

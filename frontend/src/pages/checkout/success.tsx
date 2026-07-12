@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';  
 import Link from 'next/link';
@@ -27,7 +27,7 @@ export default function PaymentSuccessPage() {
         </div>
 
         <h1 className="font-display text-3xl text-dark-800 mb-3">تم الدفع بنجاح! ✦</h1>
-        <p className="text-beige-500 text-sm mb-2">شكراً لطلبك من LUXE</p>
+        <p className="text-beige-500 text-sm mb-2">شكراً لطلبك من 2B</p>
 
         {order && (
           <div className="bg-cream-100 border border-cream-200 p-5 my-6 text-right">

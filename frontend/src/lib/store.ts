@@ -30,7 +30,7 @@ export const useAuthStore = create<AuthState>()(
         try {
           const res = await authApi.login({ email, password });
           const { user, token } = res.data;
-          localStorage.setItem('luxe_token', token);
+          localStorage.setItem('2B_token', token);
           set({ user, token, isLoading: false });
         } catch (err) {
           set({ isLoading: false });
@@ -42,7 +42,7 @@ export const useAuthStore = create<AuthState>()(
         try {
           const res = await authApi.register(data);
           const { user, token } = res.data;
-          localStorage.setItem('luxe_token', token);
+          localStorage.setItem('2B_token', token);
           set({ user, token, isLoading: false });
         } catch (err) {
           set({ isLoading: false });
@@ -50,11 +50,11 @@ export const useAuthStore = create<AuthState>()(
         }
       },
       logout: () => {
-        localStorage.removeItem('luxe_token');
+        localStorage.removeItem('2B_token');
         set({ user: null, token: null });
       },
     }),
-    { name: 'luxe_auth', partialize: (state) => ({ user: state.user, token: state.token }) }
+    { name: '2B_auth', partialize: (state) => ({ user: state.user, token: state.token }) }
   )
 );
 

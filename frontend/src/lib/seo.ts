@@ -1,13 +1,13 @@
-// Centralized SEO config for LUXE Fashion Store
+// Centralized SEO config for  Fashion Store
 
 export const SITE_CONFIG = {
-  name:        'LUXE Fashion Store',
+  name:        ' Fashion Store',
   nameAr:      'لوكس للملابس',
-  url:         process.env.NEXT_PUBLIC_SITE_URL || 'https://luxe-store.com',
-  description: 'متجر LUXE للملابس — كوتشي، تيشرتات، وبناطيل رجالي وحريمي. أفضل الماركات بأسعار تناسبك مع توصيل سريع لكل مصر.',
-  descriptionEn: 'LUXE Fashion Store — Sneakers, T-Shirts, and Pants for Men & Women. Premium quality at unbeatable prices with fast delivery across Egypt.',
+  url:         process.env.NEXT_PUBLIC_SITE_URL || 'https://2B-store.com',
+  description: 'متجر  للملابس — كوتشي، تيشرتات، وبناطيل رجالي وحريمي. أفضل الماركات بأسعار تناسبك مع توصيل سريع لكل مصر.',
+  descriptionEn: ' Fashion Store — Sneakers, T-Shirts, and Pants for Men & Women. Premium quality at unbeatable prices with fast delivery across Egypt.',
   logo:        '/logo.png',
-  twitterHandle: '@luxe_store',
+  twitterHandle: '@2B_store',
   locale:      'ar_EG',
   altLocale:   'en_US',
 };
@@ -51,7 +51,7 @@ export function buildProductSchema(product: any, url: string) {
     sku:         product.id,
     brand: {
       '@type': 'Brand',
-      name:    'LUXE',
+      name:    '2B',
     },
     offers: {
       '@type':         'Offer',
@@ -64,7 +64,7 @@ export function buildProductSchema(product: any, url: string) {
       itemCondition:   'https://schema.org/NewCondition',
       seller: {
         '@type': 'Organization',
-        name:    'LUXE Fashion Store',
+        name:    ' Fashion Store',
       },
     },
     ...(product.reviewCount > 0 ? {
@@ -96,7 +96,7 @@ export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type':    'Organization',
-    name:       'LUXE Fashion Store',
+    name:       ' Fashion Store',
     url:        SITE_CONFIG.url,
     logo:       `${SITE_CONFIG.url}/logo.png`,
     sameAs: [],

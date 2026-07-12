@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState, useCallback, useRef } from 'react';
 import { Upload, X, ImageIcon, Loader2, GripVertical } from 'lucide-react';
 import api from '../../lib/api';
@@ -23,7 +23,7 @@ export default function ImageUploader({
   value = [],
   onChange,
   maxImages = 5,
-  folder = 'luxe/products',
+  folder = '2B/products',
 }: ImageUploaderProps) {
   const [images, setImages] = useState<UploadedImage[]>(
     value.map((url) => ({ url, publicId: '' }))

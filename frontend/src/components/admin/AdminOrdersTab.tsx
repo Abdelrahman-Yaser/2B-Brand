@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState } from 'react';
 import { ChevronDown, Truck, X } from 'lucide-react';
 import api from '../../lib/api';

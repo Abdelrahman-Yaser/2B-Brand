@@ -1,6 +1,6 @@
 import { Html, Head, Main, NextScript } from 'next/document';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://luxe-store.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://2B-store.com';
 
 export default function Document() {
   return (
@@ -18,22 +18,21 @@ export default function Document() {
         <meta name="theme-color"     content="#1A1410" />
         <meta name="msapplication-TileColor" content="#D4A017" />
 
-        {/* Fonts */}
+        {/* Fonts — loaded via @import in globals.css to avoid triggering
+            Next.js's Automatic Font Optimization (which fetches font
+            metadata at build time and can crash with a corrupted JSON
+            cache if the network hiccups). preconnect is kept for perf. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap"
-          rel="stylesheet"
-        />
 
         {/* DNS prefetch for performance */}
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
 
         {/* Default meta (overridden per-page by SeoHead) */}
-        <meta name="author"       content="LUXE Fashion Store" />
-        <meta name="keywords"     content="كوتشي, ملابس, تيشرت, بنطلون, رجالي, حريمي, مصر, LUXE, sneakers, fashion, Egypt" />
-        <meta name="application-name" content="LUXE Store" />
+        <meta name="author"       content=" Fashion Store" />
+        <meta name="keywords"     content="كوتشي, ملابس, تيشرت, بنطلون, رجالي, حريمي, مصر, 2B, sneakers, fashion, Egypt" />
+        <meta name="application-name" content=" Store" />
 
         {/* Verification tags (replace with your actual codes) */}
         {/* <meta name="google-site-verification" content="YOUR_CODE" /> */}

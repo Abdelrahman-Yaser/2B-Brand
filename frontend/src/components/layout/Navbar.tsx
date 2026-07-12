@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ShoppingBag, User, Search, Menu, X, Heart } from 'lucide-react';
@@ -54,7 +54,7 @@ export default function Navbar() {
 
             {/* Center: Logo */}
             <Link href="/" className="flex-1 md:flex-none text-center">
-              <span className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">LUXE</span>
+              <span className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">2B</span>
               <div className="text-[9px] tracking-[0.5em] text-beige-600 uppercase mt-0.5">Fashion Store</div>
             </Link>
 

@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';  
 import { ShoppingBag, Heart, ArrowRight } from 'lucide-react';
@@ -73,8 +73,8 @@ export default function ProductDetailPage() {
   return (
     <>
       <SeoHead
-        title={`${product.nameAr} | ${product.nameEn} — LUXE`}
-        description={product.descriptionAr || `اشتري ${product.nameAr} من متجر LUXE. ${product.nameEn} — جودة عالية وسعر منافس.`}
+        title={`${product.nameAr} | ${product.nameEn} — 2B`}
+        description={product.descriptionAr || `اشتري ${product.nameAr} من متجر 2B. ${product.nameEn} — جودة عالية وسعر منافس.`}
         image={product.images?.[0]}
         url={productUrl}
         type="product"

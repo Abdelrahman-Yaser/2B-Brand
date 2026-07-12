@@ -1,4 +1,4 @@
-# ✦ LUXE Fashion Store
+# ✦  Fashion Store
 
 متجر ملابس أونلاين راقي — كوتشي · تيشرتات · بناطيل (رجالي وحريمي)
 
@@ -22,8 +22,8 @@
 docker compose up -d
 
 # pgAdmin هتلاقيه على: http://localhost:5050
-# Email: admin@luxe.com
-# Password: luxe_admin
+# Email: admin@2B.com
+# Password: 2B_admin
 ```
 
 ---
@@ -54,7 +54,7 @@ npx ts-node src/seed.ts
 
 هيعمل:
 - 6 categories (رجالي + حريمي لكل نوع)
-- Admin user: `admin@luxe.com` / `admin123456`
+- Admin user: `admin@2B.com` / `admin123456`
 - 6 sample products
 
 ---
@@ -81,7 +81,7 @@ npm run dev
 ## هيكل المشروع
 
 ```
-luxe/
+2B/
 ├── docker-compose.yml          # PostgreSQL + pgAdmin
 │
 ├── backend/

@@ -2,12 +2,12 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-dark-900 text-cream-400">
+    <footer className="bg-white py-16 border-t border-cream-200">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="md:col-span-1">
-            <p className="font-display text-2xl text-cream-100 tracking-[0.3em] mb-3">LUXE</p>
+            <p className="font-display text-2xl text-cream-100 tracking-[0.3em] mb-3">2B</p>
             <div className="gold-divider mb-4" />
             <p className="text-sm text-cream-600 leading-relaxed">
               ستايل راقي بأسعار تناسبك. كوتشي، تيشرتات، وبناطيل لكل الأوقات.
@@ -73,7 +73,7 @@ export default function Footer() {
         <div className="gold-divider mt-12 mb-8" />
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-cream-700">
-          <p>© 2025 LUXE Fashion Store. جميع الحقوق محفوظة.</p>
+          <p>© 2025  Fashion Store. جميع الحقوق محفوظة.</p>
           <p className="tracking-widest">توصيل مجاني فوق ٥٠٠ ج.م ✦ إرجاع خلال ١٤ يوم</p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-'use client';
+ 
 
 interface StarRatingProps {
   value: number;           // 0–5 (supports .5 for display)

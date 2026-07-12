@@ -1,4 +1,4 @@
-'use client';
+ 
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { XCircle } from 'lucide-react';

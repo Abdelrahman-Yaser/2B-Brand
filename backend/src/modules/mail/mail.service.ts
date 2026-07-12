@@ -24,7 +24,7 @@ export class MailService {
 
   constructor(private config: ConfigService) {
     this.resend = new Resend(this.config.get('RESEND_API_KEY'));
-    this.fromEmail = this.config.get('MAIL_FROM', '2B Store <orders@2B.com>');
+    this.fromEmail = this.config.get('MAIL_FROM', ' Store <orders@2B.com>');
   }
 
   // ─── Core send method ─────────────────────────────────────────────────────
@@ -54,7 +54,7 @@ export class MailService {
   async sendWelcome(user: { name: string; email: string }): Promise<void> {
     await this.send({
       to: user.email,
-      subject: `✦ أهلاً بك في 2B — ${user.name}`,
+      subject: `✦ أهلاً بك في  — ${user.name}`,
       html: welcomeTemplate(user.name),
     });
   }
