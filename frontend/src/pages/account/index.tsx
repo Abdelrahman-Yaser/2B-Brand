@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { LogOut, Package, User, Heart } from 'lucide-react';
 import { useAuthStore } from '../../lib/store';
-import { ordersApi } from '../../lib/api';
+import { ordersApi } from '../../assest/api';
 
 const statusLabels: Record<string, { label: string; color: string }> = {
   pending:   { label: 'في الانتظار', color: 'bg-cream-200 text-beige-700' },

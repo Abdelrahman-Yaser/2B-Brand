@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Heart, ShoppingBag, Trash2, ArrowLeft, ShoppingCart } from 'lucide-react';
 import { useAuthStore, useCartStore, useWishlistStore } from '../../lib/store';
-import { wishlistApi } from '../../lib/api';
+import { wishlistApi } from '../../assest/api';
 import StarRating from '../../components/ui/StarRating';
 import toast from 'react-hot-toast';
 

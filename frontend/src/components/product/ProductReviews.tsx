@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { ThumbsUp, Pencil, Trash2, Loader2 } from 'lucide-react';
 import StarRating from '../ui/StarRating';
 import RatingBreakdown from '../ui/RatingBreakdown';
-import { reviewsApi } from '../../lib/api';
+import { reviewsApi } from '../../assest/api';
 import { useAuthStore } from '../../lib/store';
 import toast from 'react-hot-toast';
 

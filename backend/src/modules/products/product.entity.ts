@@ -2,7 +2,7 @@ import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
   UpdateDateColumn, ManyToOne, OneToMany, JoinColumn
 } from 'typeorm';
-import { Category } from '../categories/category.entity';
+import { Category } from '../categories/entity.ts/category.entity';
 
 export enum ProductType {
   SNEAKERS = 'sneakers',

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Plus, Edit2, Trash2, Package, ShoppingBag, TrendingUp, Users } from 'lucide-react';
 import { useAuthStore } from '../../lib/store';
-import { productsApi, ordersApi } from '../../lib/api';
+import { productsApi, ordersApi } from '../../assest/api';
 import ImageUploader from '../../components/ui/ImageUploader';
 import AdminOrdersTab from '../../components/admin/AdminOrdersTab';
 import AdminReviewsTab from '../../components/admin/AdminReviewsTab';

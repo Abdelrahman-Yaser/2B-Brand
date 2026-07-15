@@ -1,7 +1,7 @@
  
 import { useState, useCallback, useRef } from 'react';
 import { Upload, X, ImageIcon, Loader2, GripVertical } from 'lucide-react';
-import api from '../../lib/api';
+import api from '../../assest/api';
 import toast from 'react-hot-toast';
 
 interface UploadedImage {

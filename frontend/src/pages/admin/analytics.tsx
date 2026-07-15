@@ -11,7 +11,7 @@ import {
 } from 'recharts';
 import { useAuthStore } from '../../lib/store';
 import AdminGuard from '../../components/admin/AdminGuard';
-import { analyticsApi } from '../../lib/api';
+import { analyticsApi } from '../../assest/api';
 
 // ── Luxury color palette for charts ──────────────────────────────────────────
 const GOLD    = '#D4A017';

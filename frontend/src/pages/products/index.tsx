@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { Filter, X } from 'lucide-react';
 import SeoHead from '../../components/seo/SeoHead';
 import ProductCard from '../../components/product/ProductCard';
-import { productsApi } from '../../lib/api';
+import { productsApi } from '../../assest/api';
 
 const typeLabels: Record<string, string> = {
   sneakers: 'كوتشي',

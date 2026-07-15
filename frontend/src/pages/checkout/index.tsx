@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { CreditCard, Smartphone, ShieldCheck, Lock } from 'lucide-react';
 import CouponInput from '../../components/ui/CouponInput';
 import { useCartStore, useAuthStore } from '../../lib/store';
-import { ordersApi } from '../../lib/api';
-import api from '../../lib/api';
+import { ordersApi } from '../../assest/api';
+import api from '../../assest/api';
 import toast from 'react-hot-toast';
 
 type PaymentMethod = 'card' | 'vodafone_cash';

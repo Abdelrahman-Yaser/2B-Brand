@@ -4,6 +4,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // --- existing luxury theme (still used elsewhere in the store) ---
         cream: {
           50:  '#FDFBF5',
           100: '#FAF5E8',
@@ -39,16 +40,40 @@ module.exports = {
           700: '#3E3530',
           600: '#504540',
         },
+        // --- new streetwear theme (homepage) ---
+        bone: {
+          50:  '#F1EEE4',
+          100: '#E6E1D2',
+        },
+        ink: {
+          900: '#17171A',
+          800: '#232327',
+        },
+        signal: {
+          500: '#FF3D2E',
+          600: '#E62E20',
+        },
+        steel: {
+          500: '#8A867C',
+          600: '#5F5C55',
+        },
+        line: {
+          300: '#DAD5C6',
+        },
       },
       fontFamily: {
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        // existing
         sans: ['Tajawal', 'system-ui', 'sans-serif'],
-        mono: ['Courier New', 'monospace'],
+        // repurposed for the new streetwear homepage
+        display: ['Cairo', 'Playfair Display', 'Georgia', 'serif'],
+        body: ['Almarai', 'Tajawal', 'system-ui', 'sans-serif'],
+        mono: ['"Space Mono"', 'Courier New', 'monospace'],
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease forwards',
         'fade-in': 'fadeIn 0.4s ease forwards',
         'slide-in': 'slideIn 0.3s ease forwards',
+        marquee: 'marquee 25s linear infinite',
       },
       keyframes: {
         fadeUp: {
@@ -62,6 +87,10 @@ module.exports = {
         slideIn: {
           '0%': { transform: 'translateX(100%)' },
           '100%': { transform: 'translateX(0)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
     },

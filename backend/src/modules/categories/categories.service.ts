@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Category, CategoryGender } from './category.entity';
+import { Category, CategoryGender } from './entity.ts/category.entity';
 
 @Injectable()
 export class CategoriesService {

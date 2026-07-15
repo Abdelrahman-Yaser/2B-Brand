@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';  
 import Link from 'next/link';
 import { CheckCircle, Package } from 'lucide-react';
-import { ordersApi } from '../../lib/api';
+import { ordersApi } from '../../assest/api';
 
 export default function PaymentSuccessPage() {
   const router = useRouter();

@@ -1,7 +1,7 @@
  
 import { useState, useEffect } from 'react';
 import { CheckCircle, XCircle, Trash2, Star } from 'lucide-react';
-import api from '../../lib/api';
+import api from '../../assest/api';
 import StarRating from '../ui/StarRating';
 import toast from 'react-hot-toast';
 

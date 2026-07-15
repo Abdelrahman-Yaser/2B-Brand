@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { CategoriesService } from './categories.service';
-import { CategoryGender } from './category.entity';
+import { CategoryGender } from './entity.ts/category.entity';
 
 @ApiTags('Categories')
 @Controller('categories')

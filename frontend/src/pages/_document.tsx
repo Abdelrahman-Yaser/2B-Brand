@@ -24,7 +24,7 @@ export default function Document() {
             cache if the network hiccups). preconnect is kept for perf. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Almarai:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
         {/* DNS prefetch for performance */}
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
