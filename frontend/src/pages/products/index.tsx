@@ -1,10 +1,10 @@
  
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/router';
 import { Filter, X } from 'lucide-react';
 import SeoHead from '../../components/seo/SeoHead';
 import ProductCard from '../../components/product/ProductCard';
-import { productsApi } from '../../assest/api';
+import { productsApi } from '../../axios/api';
 
 const typeLabels: Record<string, string> = {
   sneakers: 'كوتشي',
@@ -17,9 +17,8 @@ const genderLabels: Record<string, string> = {
   women: 'حريمي',
   unisex: 'للجنسين',
 };
-
 export default function ProductsPage() {
-  const searchParams = useSearchParams();
+  const router = useRouter();
   const [products, setProducts] = useState([]);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
@@ -27,18 +26,19 @@ export default function ProductsPage() {
   const [page, setPage] = useState(1);
   const [showFilters, setShowFilters] = useState(false);
 
-  const type = searchParams.get('type') || '';
-  const gender = searchParams.get('gender') || '';
+const type = typeof router.query.type === 'string' ? router.query.type : '';
+  const gender = typeof router.query.gender === 'string' ? router.query.gender : '';
 
   const [filters, setFilters] = useState({
     type, gender,
     minPrice: '', maxPrice: '',
     search: '',
   });
-
-  useEffect(() => {
+  
+useEffect(() => {
+    if (!router.isReady) return;
     setFilters(f => ({ ...f, type, gender }));
-  }, [type, gender]);
+  }, [type, gender, router.isReady]);
 
   useEffect(() => {
     setLoading(true);

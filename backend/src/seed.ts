@@ -1,145 +1,159 @@
-// backend/src/seed.ts
-// Run with: npx ts-node src/seed.ts
-
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { CategoriesService } from './modules/categories/categories.service';
-import { ProductsService } from './modules/products/products.service';
-import { ProductType, ProductGender } from './modules/products/product.entity';
-import { InjectRepository } from '@nestjs/typeorm';
-import { User, UserRole } from './modules/users/user.entity';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import * as bcrypt from 'bcrypt';
+import { Repository } from 'typeorm';
+import { AppModule } from './app.module';
+import { Category, CategoryGender, CategoryType } from './modules/categories/entity.ts/category.entity';
+import { Product, ProductType, ProductGender } from './modules/products/product.entity';
 
-async function seed() {
-  const app = await NestFactory.createApplicationContext(AppModule);
+// ============================================================
+// 1. الفئات — نوع (type) × جنس (gender)
+// ============================================================
+const CATEGORIES: Array<{
+  nameAr: string; nameEn: string; gender: CategoryGender; type: CategoryType; slug: string;
+}> = [
+  { nameAr: 'كوتشي رجالي',   nameEn: 'Men Sneakers',   gender: CategoryGender.MEN,    type: CategoryType.SNEAKERS, slug: 'men-sneakers' },
+  { nameAr: 'كوتشي حريمي',   nameEn: 'Women Sneakers', gender: CategoryGender.WOMEN,  type: CategoryType.SNEAKERS, slug: 'women-sneakers' },
+  { nameAr: 'تيشرت رجالي',   nameEn: 'Men T-Shirts',   gender: CategoryGender.MEN,    type: CategoryType.TSHIRT,   slug: 'men-tshirt' },
+  { nameAr: 'تيشرت حريمي',   nameEn: 'Women T-Shirts', gender: CategoryGender.WOMEN,  type: CategoryType.TSHIRT,   slug: 'women-tshirt' },
+  { nameAr: 'بنطلون رجالي',  nameEn: 'Men Pants',      gender: CategoryGender.MEN,    type: CategoryType.PANTS,    slug: 'men-pants' },
+  { nameAr: 'بنطلون حريمي',  nameEn: 'Women Pants',    gender: CategoryGender.WOMEN,  type: CategoryType.PANTS,    slug: 'women-pants' },
+];
 
-  const categoriesService = app.get(CategoriesService);
-  const productsService = app.get(ProductsService);
-  const userRepo = app.get(getRepositoryToken(User));
+// ============================================================
+// 2. قوالب أسماء المنتجات لكل نوع (عشان الأسماء متبقاش متكررة بالظبط)
+// ============================================================
+const NAME_TEMPLATES: Record<CategoryType, { ar: string[]; en: string[] }> = {
+  [CategoryType.SNEAKERS]: {
+    ar: ['كوتشي رياضي', 'كوتشي كلاسيك', 'كوتشي جري', 'كوتشي كاجوال', 'كوتشي هاي توب'],
+    en: ['Sport Sneaker', 'Classic Sneaker', 'Running Shoe', 'Casual Sneaker', 'High-Top Sneaker'],
+  },
+  [CategoryType.TSHIRT]: {
+    ar: ['تيشرت قطن', 'تيشرت أوفرسايز', 'تيشرت بولو', 'تيشرت رياضي', 'تيشرت بيسك'],
+    en: ['Cotton T-Shirt', 'Oversized Tee', 'Polo Shirt', 'Sport Tee', 'Basic Tee'],
+  },
+  [CategoryType.PANTS]: {
+    ar: ['بنطلون جينز', 'بنطلون قماش', 'بنطلون رياضي', 'بنطلون شينو', 'بنطلون كارجو'],
+    en: ['Denim Jeans', 'Fabric Pants', 'Track Pants', 'Chino Pants', 'Cargo Pants'],
+  },
+};
 
-  console.log('🌱 Seeding database...');
+const COLORS = ['أسود', 'أبيض', 'كحلي', 'رمادي', 'بيج', 'أحمر'];
 
-  // Seed categories
-  await categoriesService.seed();
-  console.log('✅ Categories seeded');
+const SIZES_BY_TYPE: Record<CategoryType, string[]> = {
+  [CategoryType.SNEAKERS]: ['39', '40', '41', '42', '43', '44'],
+  [CategoryType.TSHIRT]:   ['S', 'M', 'L', 'XL', 'XXL'],
+  [CategoryType.PANTS]:    ['30', '32', '34', '36', '38'],
+};
 
-  // Seed admin user
-  const adminExists = await userRepo.findOne({ where: { email: 'admin@2B.com' } });
-  if (!adminExists) {
-    const admin = userRepo.create({
-      name: ' Admin',
-      email: 'admin@2B.com',
-      password: await bcrypt.hash('admin123456', 12),
-      role: UserRole.ADMIN,
-    });
-    await userRepo.save(admin);
-    console.log('✅ Admin user created: admin@2B.com / admin123456');
-  }
+const PRICE_RANGE_BY_TYPE: Record<CategoryType, [number, number]> = {
+  [CategoryType.SNEAKERS]: [650, 1400],
+  [CategoryType.TSHIRT]:   [220, 450],
+  [CategoryType.PANTS]:    [380, 750],
+};
 
-  // Seed sample products
-  const productCount = await productsService.findAll({ limit: 1 });
-  if (productCount.total === 0) {
-    const sampleProducts = [
-      {
-        nameAr: 'كوتشي كلاسيك أبيض',
-        nameEn: 'Classic White Sneaker',
-        descriptionAr: 'كوتشي كلاسيك بتصميم أبيض نظيف مناسب لكل الأوقات',
-        price: 850,
-        type: ProductType.SNEAKERS,
-        gender: ProductGender.MEN,
-        sizes: ['40', '41', '42', '43', '44', '45'],
-        colors: ['#FFFFFF', '#F5F5DC', '#D3D3D3'],
-        images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600'],
-        stock: 50,
-        isFeatured: true,
-        slug: 'classic-white-sneaker-men',
-      },
-      {
-        nameAr: 'كوتشي رياضي حريمي',
-        nameEn: 'Women Sport Sneaker',
-        descriptionAr: 'كوتشي رياضي أنيق للمرأة العصرية',
-        price: 750,
-        salePrice: 620,
-        type: ProductType.SNEAKERS,
-        gender: ProductGender.WOMEN,
-        sizes: ['36', '37', '38', '39', '40'],
-        colors: ['#FFB6C1', '#FFFFFF', '#D4A017'],
-        images: ['https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600'],
-        stock: 35,
-        isFeatured: true,
-        slug: 'women-sport-sneaker',
-      },
-      {
-        nameAr: 'تيشرت أوفرسايز رجالي',
-        nameEn: 'Men Oversized Tee',
-        descriptionAr: 'تيشرت أوفرسايز قطن ١٠٠٪ بتصميم عصري',
-        price: 320,
-        type: ProductType.TSHIRT,
-        gender: ProductGender.MEN,
-        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        colors: ['#000000', '#FFFFFF', '#D3D3D3', '#D4A017'],
-        images: ['https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600'],
-        stock: 100,
-        isFeatured: true,
-        slug: 'men-oversized-tee',
-      },
-      {
-        nameAr: 'تيشرت كروب حريمي',
-        nameEn: 'Women Crop Tee',
-        descriptionAr: 'تيشرت كروب بتصميم أنيق للمرأة',
-        price: 280,
-        type: ProductType.TSHIRT,
-        gender: ProductGender.WOMEN,
-        sizes: ['XS', 'S', 'M', 'L'],
-        colors: ['#FFB6C1', '#FFFFFF', '#000000', '#E8DFC8'],
-        images: ['https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600'],
-        stock: 80,
-        isFeatured: false,
-        slug: 'women-crop-tee',
-      },
-      {
-        nameAr: 'بنطلون كارجو رجالي',
-        nameEn: 'Men Cargo Pants',
-        descriptionAr: 'بنطلون كارجو واسع بجيوب كتير',
-        price: 650,
-        type: ProductType.PANTS,
-        gender: ProductGender.MEN,
-        sizes: ['28', '30', '32', '34', '36'],
-        colors: ['#556B2F', '#000000', '#8B8682'],
-        images: ['https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600'],
-        stock: 60,
-        isFeatured: true,
-        slug: 'men-cargo-pants',
-      },
-      {
-        nameAr: 'بنطلون واسع حريمي',
-        nameEn: 'Women Wide Leg Pants',
-        descriptionAr: 'بنطلون واسع أنيق مناسب للمكتب والنزهات',
-        price: 580,
-        salePrice: 480,
-        type: ProductType.PANTS,
-        gender: ProductGender.WOMEN,
-        sizes: ['XS', 'S', 'M', 'L', 'XL'],
-        colors: ['#000000', '#D4A017', '#C8B9A2'],
-        images: ['https://images.unsplash.com/photo-1594938298603-c8148c4b4e09?w=600'],
-        stock: 45,
-        isFeatured: true,
-        slug: 'women-wide-leg-pants',
-      },
-    ];
-
-    for (const p of sampleProducts) {
-      await productsService.create(p as any);
-    }
-    console.log('✅ Sample products seeded');
-  }
-
-  console.log('\n✦  database seeded successfully!\n');
-  await app.close();
+// Placeholder images — replace picsum seed with real Cloudinary URLs later if you want.
+function placeholderImages(seed: string): string[] {
+  return [
+    `https://picsum.photos/seed/${seed}-1/600/800`,
+    `https://picsum.photos/seed/${seed}-2/600/800`,
+  ];
 }
 
-seed().catch((err) => {
-  console.error('Seed failed:', err);
+function randomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick<T>(arr: T[]): T {
+  return arr[randomInt(0, arr.length - 1)];
+}
+
+function pickMany<T>(arr: T[], count: number): T[] {
+  const shuffled = [...arr].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count);
+}
+
+const TOTAL_PRODUCTS = 200;
+
+async function bootstrap() {
+  const app = await NestFactory.createApplicationContext(AppModule);
+
+  const categoryRepo: Repository<Category> = app.get(getRepositoryToken(Category));
+  const productRepo:  Repository<Product>  = app.get(getRepositoryToken(Product));
+
+  // ── 1. Upsert categories (skip if already exist by slug) ─────────────────
+  console.log('\n📁 جاري إضافة الفئات...');
+  const savedCategories: Category[] = [];
+
+  for (const cat of CATEGORIES) {
+    let existing = await categoryRepo.findOne({ where: { slug: cat.slug } });
+    if (!existing) {
+      existing = await categoryRepo.save(categoryRepo.create(cat));
+      console.log(`  ✓ اتضافت: ${cat.nameAr}`);
+    } else {
+      // Make sure `type` is set even if the category was created before this column existed.
+      if (!existing.type) {
+        existing.type = cat.type;
+        existing = await categoryRepo.save(existing);
+      }
+      console.log(`  → موجودة بالفعل: ${cat.nameAr}`);
+    }
+    savedCategories.push(existing);
+  }
+
+  // ── 2. Generate & insert products, spread evenly across categories ───────
+  console.log(`\n📦 جاري توليد ${TOTAL_PRODUCTS} منتج...`);
+
+  const perCategory = Math.ceil(TOTAL_PRODUCTS / savedCategories.length);
+  let createdCount = 0;
+
+  for (const category of savedCategories) {
+    const templates = NAME_TEMPLATES[category.type];
+    const sizes      = SIZES_BY_TYPE[category.type];
+    const [minP, maxP] = PRICE_RANGE_BY_TYPE[category.type];
+
+    for (let i = 1; i <= perCategory && createdCount < TOTAL_PRODUCTS; i++) {
+      const templateIdx = randomInt(0, templates.ar.length - 1);
+      const nameAr = `${templates.ar[templateIdx]} ${category.gender === CategoryGender.MEN ? 'رجالي' : 'حريمي'} ${i}`;
+      const nameEn = `${templates.en[templateIdx]} ${category.gender === CategoryGender.MEN ? 'Men' : 'Women'} ${i}`;
+
+      const price = randomInt(minP, maxP);
+      const hasSale = Math.random() < 0.25; // 25% of products on sale
+
+      const product = productRepo.create({
+        nameAr,
+        nameEn,
+        descriptionAr: `${nameAr} — جودة عالية وخامات ممتازة، مناسب للاستخدام اليومي.`,
+        descriptionEn: `${nameEn} — high quality materials, perfect for everyday wear.`,
+        price,
+        salePrice: hasSale ? Math.round(price * 0.8) : null,
+        type: category.type as unknown as ProductType,   // same string values (sneakers/tshirt/pants)
+        gender: category.gender as unknown as ProductGender, // same string values (men/women/unisex)
+        sizes: pickMany(sizes, randomInt(3, sizes.length)),
+        colors: pickMany(COLORS, randomInt(2, 4)),
+        images: placeholderImages(`${category.slug}-${i}`),
+        stock: randomInt(5, 60),
+        isActive: true,
+        isFeatured: Math.random() < 0.08, // ~8% featured
+        category_id: category.id,
+        slug: `${category.slug}-${i}-${Date.now().toString(36)}`,
+      });
+
+      await productRepo.save(product);
+      createdCount++;
+
+      if (createdCount % 20 === 0) {
+        console.log(`  ... ${createdCount}/${TOTAL_PRODUCTS}`);
+      }
+    }
+  }
+
+  console.log(`\n✦ خلصنا! اتضاف ${createdCount} منتج على ${savedCategories.length} فئة.\n`);
+
+  await app.close();
+  process.exit(0);
+}
+
+bootstrap().catch((err) => {
+  console.error('❌ حصل خطأ:', err);
   process.exit(1);
 });

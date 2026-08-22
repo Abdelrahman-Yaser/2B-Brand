@@ -6,9 +6,9 @@ import { CartService } from '../cart/cart.service';
 import { MailService } from '../mail/mail.service';
 import { CouponsService } from '../coupons/coupons.service';
 import { User } from '../users/user.entity';
-import { CheckoutDto } from './orders.dto';
+import { CheckoutDto } from './dto/orders.dto';
 
-export { CheckoutDto } from './orders.dto';
+export { CheckoutDto } from './dto/orders.dto';
 
 @Injectable()
 export class OrdersService {

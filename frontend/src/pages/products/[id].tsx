@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';  
 import { ShoppingBag, Heart, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { productsApi } from '../../assest/api';
+import { productsApi } from '../../axios/api';
 import StarRating from '../../components/ui/StarRating';
 import SeoHead from '../../components/seo/SeoHead';
 import { buildProductSchema, buildBreadcrumbSchema, SITE_CONFIG } from '../../lib/seo';

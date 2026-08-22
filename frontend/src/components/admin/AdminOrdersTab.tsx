@@ -1,7 +1,7 @@
  
 import { useState } from 'react';
 import { ChevronDown, Truck, X } from 'lucide-react';
-import api from '../../assest/api';
+import api from '../../axios/api';
 import toast from 'react-hot-toast';
 
 const STATUS_OPTIONS = [

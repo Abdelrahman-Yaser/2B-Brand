@@ -1,7 +1,7 @@
  
 import { useState } from 'react';
 import { Tag, X, Loader2, CheckCircle } from 'lucide-react';
-import { couponsApi } from '../../assest/api';
+import { couponsApi } from '../../axios/api';
 import toast from 'react-hot-toast';
 
 interface CouponResult {

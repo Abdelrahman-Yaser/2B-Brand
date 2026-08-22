@@ -10,6 +10,16 @@ export enum CategoryGender {
   UNISEX = 'unisex',
 }
 
+// Mirrors ProductType values on purpose (sneakers/tshirt/pants) so a
+// category can be filtered/matched against products by string equality,
+// without importing product.entity.ts here and risking a circular import
+// (product.entity.ts already imports Category).
+export enum CategoryType {
+  SNEAKERS = 'sneakers',
+  TSHIRT = 'tshirt',
+  PANTS = 'pants',
+}
+
 @Entity('categories')
 export class Category {
   @PrimaryGeneratedColumn('uuid')
@@ -23,6 +33,9 @@ export class Category {
 
   @Column({ type: 'enum', enum: CategoryGender, default: CategoryGender.UNISEX })
   gender: CategoryGender;
+
+  @Column({ type: 'enum', enum: CategoryType, nullable: true })
+  type: CategoryType;
 
   @Column({ nullable: true })
   slug: string;

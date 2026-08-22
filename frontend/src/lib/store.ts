@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { cartApi, authApi } from '../assest/api';
+import { cartApi, authApi } from '../axios/api';
 
 // Auth Store
 interface User {
@@ -144,7 +144,7 @@ export const useWishlistStore = create<WishlistState>()((set, get) => ({
 
   fetch: async () => {
     try {
-      const { wishlistApi } = await import('../assest/api');
+      const { wishlistApi } = await import('../axios/api');
       const res = await wishlistApi.get();
       const ids = new Set<string>((res.data.items || []).map((i: any) => i.product_id as string));
       set({ productIds: ids, count: ids.size });
@@ -154,7 +154,7 @@ export const useWishlistStore = create<WishlistState>()((set, get) => ({
   toggle: async (productId: string) => {
     set({ isLoading: true });
     try {
-      const { wishlistApi } = await import('../assest/api');
+      const { wishlistApi } = await import('../axios/api');
       const res = await wishlistApi.toggle(productId);
       const ids = new Set<string>(
         (res.data.wishlist?.items || []).map((i: any) => i.product_id as string)

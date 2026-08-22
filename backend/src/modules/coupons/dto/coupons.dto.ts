@@ -4,7 +4,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { DiscountType } from './coupon.entity';
+import { DiscountType } from '../entity/coupon.entity';
 
 export class CreateCouponDto {
   @ApiProperty({ example: '2B20' })

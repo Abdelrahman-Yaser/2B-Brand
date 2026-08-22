@@ -3,8 +3,8 @@ import {
   CreateDateColumn, ManyToOne, JoinColumn, Index
 } from 'typeorm';
 import { Coupon } from './coupon.entity';
-import { User } from '../users/user.entity';
-import { Order } from '../orders/order.entity';
+import { User } from '../../users/user.entity';
+import { Order } from '../../orders/order.entity';
 
 @Entity('coupon_usages')
 @Index(['coupon_id', 'user_id'])

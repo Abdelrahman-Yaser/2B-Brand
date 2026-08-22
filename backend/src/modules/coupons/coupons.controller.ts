@@ -4,7 +4,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { CouponsService, CreateCouponDto } from './coupons.service';
-import { ValidateCouponDto } from './coupons.dto';
+import { ValidateCouponDto } from './dto/coupons.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../../common/guards/admin.guard';
 

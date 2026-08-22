@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import SeoHead from '../../components/seo/SeoHead';
 import Link from 'next/link';
-import { productsApi } from '../../assest/api';
+import { productsApi } from '../../axios/api';
 
 export default function SearchPage() {
   const [query, setQuery] = useState('');

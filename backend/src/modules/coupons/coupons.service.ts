@@ -3,11 +3,11 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Coupon, DiscountType } from './coupon.entity';
-import { CouponUsage } from './coupon-usage.entity';
-import { CreateCouponDto } from './coupons.dto';
+import { Coupon, DiscountType } from './entity/coupon.entity';
+import { CouponUsage } from './entity/coupon-usage.entity';
+import { CreateCouponDto } from './dto/coupons.dto';
 
-export { CreateCouponDto } from './coupons.dto';
+export { CreateCouponDto } from './dto/coupons.dto';
 
 export interface ApplyResult {
   valid: true;

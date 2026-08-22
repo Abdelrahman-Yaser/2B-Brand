@@ -1,7 +1,7 @@
  
 import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, ToggleLeft, ToggleRight, Tag, Copy, X } from 'lucide-react';
-import { couponsApi } from '../../assest/api';
+import { couponsApi } from '../../axios/api';
 import toast from 'react-hot-toast';
 
 const TYPE_LABELS: Record<string, string> = {
