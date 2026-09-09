@@ -100,32 +100,72 @@ export const useCartStore = create<CartState>()((set, get) => ({
   items: [],
   isOpen: false,
   isLoading: false,
+  
   fetchCart: async () => {
     try {
       const res = await cartApi.get();
-      set({ items: res.data.items || [] });
+      set({ items: mergeDuplicateItems(res.data.items || []) });
     } catch {}
   },
-  addItem: async (item) => {
+
+addItem: async (newItem) => {
     set({ isLoading: true });
     try {
-      const res = await cartApi.addItem(item);
-      set({ items: res.data.items || [], isLoading: false, isOpen: true });
-    } catch { set({ isLoading: false }); }
+      const currentItems = get().items;
+      // ندور هل المنتج بنفس المقاس واللون موجود جوه السلة حالياً؟
+      const existingItem = currentItems.find(
+        (i) => i.productId === newItem.productId && i.size === newItem.size && i.color === newItem.color
+      );
+
+      if (existingItem) {
+        // لو موجود، نبعت للباك إند نحدث الكمية ونزودها واحد (أو بالكمية المطلوبة)
+        const newQty = existingItem.quantity + (newItem.quantity || 1);
+        const res = await cartApi.updateQuantity(existingItem.id, newQty);
+        set({ items: res.data.items || [], isLoading: false, isOpen: true });
+      } else {
+        // لو مش موجود، نعمل إضافة عادية خالص
+        const res = await cartApi.addItem(newItem);
+        set({ items: res.data.items || [], isLoading: false, isOpen: true });
+      }
+    } catch { 
+      set({ isLoading: false }); 
+    }
   },
+
   updateQuantity: async (itemId, quantity) => {
     const res = await cartApi.updateQuantity(itemId, quantity);
-    set({ items: res.data.items || [] });
+    set({ items: mergeDuplicateItems(res.data.items || []) });
   },
+
   removeItem: async (itemId) => {
     const res = await cartApi.removeItem(itemId);
-    set({ items: res.data.items || [] });
+    set({ items: mergeDuplicateItems(res.data.items || []) });
   },
+
   openCart: () => set({ isOpen: true }),
   closeCart: () => set({ isOpen: false }),
   totalItems: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
   totalPrice: () => get().items.reduce((sum, i) => sum + i.price * i.quantity, 0),
 }));
+
+// دالة مساعدة لدمج المنتجات المتطابقة في السلة بناءً على المنتج والمقاس واللون
+function mergeDuplicateItems(items: CartItem[]): CartItem[] {
+  const map = new Map<string, CartItem>();
+
+  for (const item of items) {
+    // مفتاح فريد يعتمد على المنتج والمقاس واللون
+    const key = `${item.productId}-${item.size}-${item.color}`;
+    
+    if (map.has(key)) {
+      const existing = map.get(key)!;
+      existing.quantity += item.quantity;
+    } else {
+      map.set(key, { ...item });
+    }
+  }
+
+  return Array.from(map.values());
+}
 
 // ─── Wishlist Store ───────────────────────────────────────────────────────────
 interface WishlistState {

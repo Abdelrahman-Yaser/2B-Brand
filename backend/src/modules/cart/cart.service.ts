@@ -2,15 +2,10 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Cart, CartItem } from './cart.entity';
-import { Product } from '../products/product.entity';
-
+import { Product } from '../products/entity/product.entity';
+import { AddCartItemDto } from './dto/cart.dto';
 // Only what the client legitimately chooses — never price, never names/images.
-export class AddCartItemDto {
-  productId: string;
-  size: string;
-  color: string;
-  quantity?: number;
-}
+
 
 @Injectable()
 export class CartService {

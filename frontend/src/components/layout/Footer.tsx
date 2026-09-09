@@ -34,12 +34,12 @@ export default function Footer() {
 
           {/* Women */}
           <div>
-            <h4 className="text-xs tracking-[0.3em] uppercase text-gold-400 mb-4">حريمي</h4>
+            <h4 className="text-xs tracking-[0.3em] uppercase text-gold-400 mb-4"> </h4>
             <ul className="space-y-2">
               {[
-                { label: 'كوتشي حريمي', href: '/products?gender=women&type=sneakers' },
-                { label: 'تيشرتات حريمي', href: '/products?gender=women&type=tshirt' },
-                { label: 'بناطيل حريمي', href: '/products?gender=women&type=pants' },
+                { label: 'كوتشي  ', href: '/products?gender=women&type=sneakers' },
+                { label: 'تيشرتات  ', href: '/products?gender=women&type=tshirt' },
+                { label: 'بناطيل  ', href: '/products?gender=women&type=pants' },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-sm text-cream-500 hover:text-gold-400 transition-colors">

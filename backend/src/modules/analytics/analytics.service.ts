@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between } from 'typeorm';
-import { Order, OrderStatus } from '../orders/order.entity';
-import { OrderItem } from '../orders/order.entity';
+import { Order, OrderStatus ,OrderItem } from '../orders/entity/order.entity';
 import { User } from '../users/user.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../products/entity/product.entity';
 import { Review } from '../reviews/review.entity';
 import { WishlistItem } from '../wishlist/wishlist.entity';
 
@@ -192,7 +191,7 @@ export class AnalyticsService {
       .groupBy('p.gender')
       .getRawMany();
 
-    const labels: Record<string, string> = { men: 'رجالي', women: 'حريمي', unisex: 'للجنسين' };
+    const labels: Record<string, string> = { men: 'رجالي', women: ' ', unisex: 'للجنسين' };
     return rows.map(r => ({ gender: r.gender, label: labels[r.gender] || r.gender, revenue: Math.round(+r.revenue), units: +r.units }));
   }
 

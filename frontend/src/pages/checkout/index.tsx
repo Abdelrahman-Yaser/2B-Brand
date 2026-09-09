@@ -13,7 +13,10 @@ export default function CheckoutPage() {
   const { items, totalPrice } = useCartStore();
   const { user } = useAuthStore();
   const [step, setStep] = useState<1 | 2>(1);
-  const [form, setForm] = useState({ shippingAddress: '', phone: '', notes: '' });
+  
+  // ضبط القيمة الافتراضية لرقم الهاتف لتفادي المشاكل مع الـ Backend
+  const [form, setForm] = useState({ shippingAddress: '', phone: '+20', notes: '' });
+  
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
   const [loading, setLoading] = useState(false);
   const [createdOrderId, setCreatedOrderId] = useState('');
@@ -46,7 +49,8 @@ export default function CheckoutPage() {
   const handleAddressSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.shippingAddress.trim()) { toast.error('اكتب عنوان التوصيل'); return; }
-    if (!form.phone.trim()) { toast.error('اكتب رقم الموبايل'); return; }
+    if (!form.phone.trim() || form.phone === '+20') { toast.error('اكتب رقم الموبايل بشكل صحيح'); return; }
+    
     setLoading(true);
     try {
       const res = await ordersApi.checkout({ ...form, couponCode: coupon?.code });
@@ -61,7 +65,6 @@ export default function CheckoutPage() {
     setLoading(true);
     try {
       const res = await api.post('/payment/initiate', { orderId: createdOrderId, method: paymentMethod });
-      // 👈 تم التعديل هنا لمنع الـ Reload
       if (res.data.paymentUrl) {
         window.location.replace(res.data.paymentUrl); 
       }
@@ -105,8 +108,16 @@ export default function CheckoutPage() {
                 <div>
                   <label className="block text-xs tracking-widest uppercase text-dark-600 mb-1.5">رقم الموبايل</label>
                   <input type="tel" required value={form.phone}
-                    onChange={(e) => setForm(f => ({ ...f, phone: e.target.value }))}
-                    placeholder="01012345678"
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      // منع مسح +20 بالكامل وإجبار الحفاظ عليها
+                      if (val.startsWith('+20')) {
+                        setForm(f => ({ ...f, phone: val }));
+                      } else if (val === '') {
+                        setForm(f => ({ ...f, phone: '+20' }));
+                      }
+                    }}
+                    placeholder="+201012345678"
                     className="w-full border border-cream-300 bg-white px-4 py-3 text-sm focus:outline-none focus:border-gold-400" />
                 </div>
                 <div>

@@ -5,7 +5,7 @@ import { ConfigService } from '@nestjs/config';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 import { Payment, PaymentStatus, PaymentMethod } from './payment.entity';
-import { Order, OrderStatus } from '../orders/order.entity';
+import { Order, OrderStatus } from '../orders/entity/order.entity';
 import { User } from '../users/user.entity';
 import { MailService } from '../mail/mail.service';
 import * as crypto from 'crypto';

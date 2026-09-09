@@ -45,27 +45,35 @@ export default function ProductDetailPage() {
   const parsedImages = product ? safeParseArray(product.images) : [];
   const parsedSizes = product ? safeParseArray(product.sizes) : [];
   const parsedColors = product ? safeParseArray(product.colors) : [];
-
-  const handleAddToCart = async () => {
-    // التحقق من الاختيارات بناءً على الداتا الفعلية بعد الفك
-    if (parsedSizes.length > 0 && !selectedSize) { 
-      toast.error('اختار المقاس أولاً'); 
-      return; 
+const handleAddToCart = async () => {
+    // 1. التأكد الحتمي من اختيار المقاس إذا كانت مصفوفة المقاسات موجودة
+    if (parsedSizes.length > 0 && !selectedSize) {
+      toast.error('من فضلك اختر المقاس أولاً');
+      return;
     }
-    if (parsedColors.length > 0 && !selectedColor) { 
-      toast.error('اختار اللون أولاً'); 
-      return; 
+
+    // 2. التأكد الحتمي من اختيار اللون إذا كانت مصفوفة الألوان موجودة
+    if (parsedColors.length > 0 && !selectedColor) {
+      toast.error('من فضلك اختر اللون أولاً');
+      return;
     }
 
     try {
+  console.log("Data to send:", { 
+  productId: product.id, 
+  name: product.nameAr, 
+  size: selectedSize, 
+  color: selectedColor // ضفنا اللون هنا عشان يطبع قدامك
+});
+      // إرسال البيانات الخاصة بالمنتج الحالي حصراً
       await addItem({
         productId: product.id,
         productNameAr: product.nameAr,
         productNameEn: product.nameEn,
-        productImage: parsedImages[0] || '',
+        productImage: parsedImages[selectedImage] || parsedImages[0] || '',
         price: Number(product.salePrice) || Number(product.price),
-        size: selectedSize || parsedSizes[0] || 'Unisex',
-        color: selectedColor || parsedColors[0] || 'Default',
+        size: selectedSize,
+        color: selectedColor,
         quantity: 1,
       });
       toast.success('اتضاف للسلة ✦');
@@ -150,7 +158,7 @@ export default function ProductDetailPage() {
               <p className="text-gold-500 text-xs tracking-widest uppercase mb-2">
                 {product.type === 'sneakers' ? 'كوتشي' : product.type === 'tshirt' ? 'تيشرت' : 'بنطلون'}
                 {' · '}
-                {product.gender === 'men' ? 'رجالي' : product.gender === 'women' ? 'حريمي' : 'للجنسين'}
+                {product.gender === 'men' ? 'رجالي' : product.gender === 'women' ? ' ' : 'للجنسين'}
               </p>
               <h1 className="font-display text-3xl text-dark-800 mb-1">{product.nameAr}</h1>
               <p className="text-beige-500 text-sm tracking-wide mb-3">{product.nameEn}</p>
@@ -194,20 +202,26 @@ export default function ProductDetailPage() {
               )}
 
               {/* Colors */}
+{/* Colors */}
               {parsedColors.length > 0 && (
                 <div className="mb-8">
                   <p className="text-xs tracking-widest uppercase text-dark-700 mb-3 font-medium">
                     اللون {selectedColor && <span className="text-gold-500">— {selectedColor}</span>}
                   </p>
-                  <div className="flex flex-wrap gap-3">
-                    {parsedColors.map((color: string) => (
-                      <button key={color} onClick={() => setSelectedColor(color)}
-                        title={color}
-                        className={`w-8 h-8 rounded-full border-2 transition-all ${
-                          selectedColor === color ? 'border-gold-500 scale-110' : 'border-cream-300'
-                        }`}
-                        style={{ backgroundColor: color }} />
-                    ))}
+                  <div className="flex flex-wrap gap-2">
+                    {parsedColors.map((color: string) => {
+                      const isHex = color.startsWith('#');
+                      return (
+                        <button key={color} onClick={() => setSelectedColor(color)}
+                          title={color}
+                          className={`px-3 py-2 text-xs border transition-all flex items-center gap-1.5 ${
+                            selectedColor === color ? 'border-gold-500 bg-dark-800 text-cream-100' : 'border-cream-300 text-dark-700 bg-white'
+                          }`}>
+                          {isHex && <span className="w-3 h-3 rounded-full border border-cream-300 inline-block" style={{ backgroundColor: color }} />}
+                          {color}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}

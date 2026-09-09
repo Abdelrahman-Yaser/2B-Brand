@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Delete, Put, Body, Param, UseGuards, Request } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { CartService, AddCartItemDto } from './cart.service';
+import { CartService } from './cart.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
-
+import { AddCartItemDto } from './dto/cart.dto';
 @ApiTags('Cart')
 @Controller('cart')
 @UseGuards(JwtAuthGuard)

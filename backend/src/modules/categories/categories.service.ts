@@ -30,11 +30,11 @@ export class CategoriesService {
 
     const categories = [
       { nameAr: 'كوتشي رجالي', nameEn: 'Men Sneakers', gender: CategoryGender.MEN, slug: 'men-sneakers' },
-      { nameAr: 'كوتشي حريمي', nameEn: 'Women Sneakers', gender: CategoryGender.WOMEN, slug: 'women-sneakers' },
+      { nameAr: 'كوتشي  ', nameEn: 'Women Sneakers', gender: CategoryGender.WOMEN, slug: 'women-sneakers' },
       { nameAr: 'تيشرتات رجالي', nameEn: 'Men T-Shirts', gender: CategoryGender.MEN, slug: 'men-tshirts' },
-      { nameAr: 'تيشرتات حريمي', nameEn: 'Women T-Shirts', gender: CategoryGender.WOMEN, slug: 'women-tshirts' },
+      { nameAr: 'تيشرتات  ', nameEn: 'Women T-Shirts', gender: CategoryGender.WOMEN, slug: 'women-tshirts' },
       { nameAr: 'بناطيل رجالي', nameEn: 'Men Pants', gender: CategoryGender.MEN, slug: 'men-pants' },
-      { nameAr: 'بناطيل حريمي', nameEn: 'Women Pants', gender: CategoryGender.WOMEN, slug: 'women-pants' },
+      { nameAr: 'بناطيل  ', nameEn: 'Women Pants', gender: CategoryGender.WOMEN, slug: 'women-pants' },
     ];
 
     for (const cat of categories) {

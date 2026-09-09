@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, FindManyOptions } from 'typeorm';
-import { Product } from './product.entity';
+import { Product } from './entity/product.entity';
 import { CreateProductDto, ProductsFilterDto } from './products.dto';
 
 export { CreateProductDto, ProductsFilterDto } from './products.dto';

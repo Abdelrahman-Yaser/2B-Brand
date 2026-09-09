@@ -1,13 +1,15 @@
 import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
-  UpdateDateColumn, ManyToOne, OneToMany, JoinColumn
+  UpdateDateColumn, ManyToOne, JoinColumn
 } from 'typeorm';
-import { Category } from '../categories/entity.ts/category.entity';
+import { Category } from '../../categories/entity.ts/category.entity';
 
 export enum ProductType {
   SNEAKERS = 'sneakers',
-  TSHIRT = 'tshirt',
-  PANTS = 'pants',
+  TSHIRT   = 'tshirt',
+  PANTS    = 'pants',
+  HOODIE   = 'hoodie',
+  SOCKS    = 'socks',
 }
 
 export enum ProductGender {

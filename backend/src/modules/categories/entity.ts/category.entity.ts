@@ -2,7 +2,7 @@ import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
   UpdateDateColumn, OneToMany
 } from 'typeorm';
-import { Product } from '../../products/product.entity';
+import { Product } from '../../products/entity/product.entity';
 
 export enum CategoryGender {
   MEN = 'men',
@@ -10,14 +10,15 @@ export enum CategoryGender {
   UNISEX = 'unisex',
 }
 
-// Mirrors ProductType values on purpose (sneakers/tshirt/pants) so a
-// category can be filtered/matched against products by string equality,
-// without importing product.entity.ts here and risking a circular import
-// (product.entity.ts already imports Category).
+// لازم القيم هنا تطابق تماماً القيم الموجودة فعلياً في enum
+// categories_type_enum على مستوى الداتابيز، وإلا TypeORM هيحاول
+// "يصلح" الجدول عند كل تشغيل ويطيح بأي قيمة مش معرّفة هنا.
 export enum CategoryType {
   SNEAKERS = 'sneakers',
-  TSHIRT = 'tshirt',
-  PANTS = 'pants',
+  TSHIRT   = 'tshirt',
+  PANTS    = 'pants',
+  HOODIE   = 'hoodie',
+  SOCKS    = 'socks',
 }
 
 @Entity('categories')

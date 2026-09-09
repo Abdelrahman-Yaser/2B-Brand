@@ -4,7 +4,7 @@ import {
   ManyToOne, JoinColumn, Index
 } from 'typeorm';
 import { User } from '../users/user.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../products/entity/product.entity';
 
 @Entity('reviews')
 @Index(['product_id', 'user_id'], { unique: true }) // one review per user per product

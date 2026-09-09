@@ -5,8 +5,8 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Review } from './review.entity';
-import { Product } from '../products/product.entity';
-import { Order, OrderStatus } from '../orders/order.entity';
+import { Product } from '../products/entity/product.entity';
+import { Order, OrderStatus } from '../orders/entity/order.entity';
 
 export class CreateReviewDto {
   rating: number;   // 1-5

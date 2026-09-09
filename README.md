@@ -1,6 +1,6 @@
 # ✦  Fashion Store
 
-متجر ملابس أونلاين راقي — كوتشي · تيشرتات · بناطيل (رجالي وحريمي)
+متجر ملابس أونلاين راقي — كوتشي · تيشرتات · بناطيل (رجالي و )
 
 ## Stack
 
@@ -53,7 +53,7 @@ npx ts-node src/seed.ts
 ```
 
 هيعمل:
-- 6 categories (رجالي + حريمي لكل نوع)
+- 6 categories (رجالي +   لكل نوع)
 - Admin user: `admin@2B.com` / `admin123456`
 - 6 sample products
 

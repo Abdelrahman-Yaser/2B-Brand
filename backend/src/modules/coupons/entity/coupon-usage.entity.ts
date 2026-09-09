@@ -4,7 +4,7 @@ import {
 } from 'typeorm';
 import { Coupon } from './coupon.entity';
 import { User } from '../../users/user.entity';
-import { Order } from '../../orders/order.entity';
+import { Order } from '../../orders/entity/order.entity';
 
 @Entity('coupon_usages')
 @Index(['coupon_id', 'user_id'])

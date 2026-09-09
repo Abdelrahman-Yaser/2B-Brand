@@ -18,7 +18,7 @@ export default function CartSidebar() {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-cream-200">
           <div>
-            <h2 className="font-display text-xl text-dark-800">السلة</h2>
+            <h2 className="font-display text-xl text-dark-800">fffالسلة tt</h2>
             <p className="text-xs text-beige-600 tracking-widest mt-0.5">{items.length} منتج</p>
           </div>
           <button onClick={closeCart} className="text-dark-600 hover:text-dark-800 transition-colors">

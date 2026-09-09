@@ -247,7 +247,7 @@ export const welcomeTemplate = (userName: string) =>
       <p style="font-size:13px;color:#7C6840;margin-bottom:16px;">ابدأ تسوقك دلوقتي</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
         <a href="${process.env.FRONTEND_URL}/products?gender=men" style="background:#1A1410;color:#FDFBF5;text-decoration:none;padding:10px 20px;font-size:12px;letter-spacing:2px;">رجالي</a>
-        <a href="${process.env.FRONTEND_URL}/products?gender=women" style="background:#D4A017;color:#FDFBF5;text-decoration:none;padding:10px 20px;font-size:12px;letter-spacing:2px;">حريمي</a>
+        <a href="${process.env.FRONTEND_URL}/products?gender=women" style="background:#D4A017;color:#FDFBF5;text-decoration:none;padding:10px 20px;font-size:12px;letter-spacing:2px;"> </a>
       </div>
     </div>
 

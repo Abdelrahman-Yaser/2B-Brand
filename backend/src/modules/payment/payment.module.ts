@@ -4,7 +4,7 @@ import { HttpModule } from '@nestjs/axios';
 import { PaymentController } from './payment.controller';
 import { PaymentService } from './payment.service';
 import { Payment } from './payment.entity';
-import { Order } from '../orders/order.entity';
+import { Order } from '../orders/entity/order.entity';
 import { User } from '../users/user.entity';
 import { MailModule } from '../mail/mail.module';
 

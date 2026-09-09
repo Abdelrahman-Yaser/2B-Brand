@@ -2,7 +2,7 @@ import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
   UpdateDateColumn, ManyToOne, OneToMany, JoinColumn
 } from 'typeorm';
-import { User } from '../users/user.entity';
+import { User } from '../../users/user.entity';
 
 export enum OrderStatus {
   PENDING = 'pending',
@@ -75,16 +75,16 @@ export class OrderItem {
   @Column()
   productImage: string;
 
-  @Column()
+  @Column({nullable: true})
   size: string;
 
-  @Column()
+  @Column({nullable: true})
   color: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   price: number;
 
-  @Column()
+  @Column({ default: 1 })
   quantity: number;
 
   @ManyToOne(() => Order, (order) => order.items, { onDelete: 'CASCADE' })

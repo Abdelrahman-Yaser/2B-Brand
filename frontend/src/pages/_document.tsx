@@ -31,7 +31,7 @@ export default function Document() {
 
         {/* Default meta (overridden per-page by SeoHead) */}
         <meta name="author"       content=" Fashion Store" />
-        <meta name="keywords"     content="كوتشي, ملابس, تيشرت, بنطلون, رجالي, حريمي, مصر, 2B, sneakers, fashion, Egypt" />
+        <meta name="keywords"     content="كوتشي, ملابس, تيشرت, بنطلون, رجالي,  , مصر, 2B, sneakers, fashion, Egypt" />
         <meta name="application-name" content=" Store" />
 
         {/* Verification tags (replace with your actual codes) */}

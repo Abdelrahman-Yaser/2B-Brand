@@ -4,7 +4,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { ProductType, ProductGender } from './product.entity';
+import { ProductType, ProductGender } from './entity/product.entity';
 
 export class CreateProductDto {
   @ApiProperty({ example: 'كوتشي كلاسيك أبيض' })

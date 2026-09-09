@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, ConflictException } from '@nestjs/common
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { WishlistItem } from './wishlist.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../products/entity/product.entity';
 
 @Injectable()
 export class WishlistService {

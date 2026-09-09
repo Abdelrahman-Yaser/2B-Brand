@@ -4,7 +4,7 @@ import {
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
 import * as bcrypt from 'bcrypt';
-import { Order } from '../orders/order.entity';
+import { Order } from '../orders/entity/order.entity';
 import { Cart } from '../cart/cart.entity';
 
 export enum UserRole {
@@ -27,7 +27,7 @@ export class User {
   @Exclude()
   password: string;
 
-  @Column({ type: 'enum', enum: UserRole, default: UserRole.CUSTOMER })
+  @Column({ type: 'enum', enum: UserRole, default: UserRole.ADMIN })
   role: UserRole;
 
   @Column({ nullable: true })

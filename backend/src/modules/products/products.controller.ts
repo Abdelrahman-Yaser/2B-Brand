@@ -3,7 +3,7 @@ import { ApiTags, ApiBearerAuth, ApiOperation, ApiQuery } from '@nestjs/swagger'
 import { ProductsService, CreateProductDto, ProductsFilterDto } from './products.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../../common/guards/admin.guard';
-import { ProductType, ProductGender } from './product.entity';
+import { ProductType, ProductGender } from './entity/product.entity';
 
 @ApiTags('Products')
 @Controller('products')

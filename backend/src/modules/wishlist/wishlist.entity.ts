@@ -3,7 +3,7 @@ import {
   CreateDateColumn, ManyToOne, JoinColumn, Index
 } from 'typeorm';
 import { User } from '../users/user.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../products/entity/product.entity';
 
 @Entity('wishlist_items')
 @Index(['user_id', 'product_id'], { unique: true })

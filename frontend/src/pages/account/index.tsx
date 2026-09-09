@@ -31,6 +31,10 @@ export default function AccountPage() {
   const handleLogout = () => {
     logout();
     router.push('/');
+    localStorage.removeItem('cart');
+    localStorage.removeItem('wishlist');
+    localStorage.removeItem('2B_auth');
+    localStorage.removeItem('2B_token');
   };
 
   if (!user) return null;

@@ -1,4 +1,3 @@
- 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Plus, Edit2, Trash2, Package, ShoppingBag, TrendingUp, Users } from 'lucide-react';
@@ -25,7 +24,7 @@ const statusLabels: Record<string, string> = {
 const emptyForm = {
   nameAr: '', nameEn: '', descriptionAr: '', price: '',
   salePrice: '', type: 'sneakers', gender: 'men',
-  sizes: '', colors: '', images: [] as string[], stock: '0', isFeatured: false,
+  sizes: '', colors: '', images: [] as string[], imageUrlsInput: '', stock: '0', isFeatured: false,
 };
 
 export default function AdminPage() {
@@ -61,6 +60,13 @@ export default function AdminPage() {
   const handleSave = async () => {
     if (!form.nameAr || !form.price) { toast.error('الاسم والسعر مطلوبين'); return; }
     try {
+      // دمج الصور المرفوعة مع الروابط النصية المكتوبة يدوياً في الحقل النصي
+      const manualUrls = form.imageUrlsInput
+        ? form.imageUrlsInput.split(',').map(s => s.trim()).filter(Boolean)
+        : [];
+      
+      const combinedImages = Array.from(new Set([...form.images, ...manualUrls]));
+
       const data = {
         ...form,
         price: Number(form.price),
@@ -72,8 +78,9 @@ export default function AdminPage() {
         colors: typeof form.colors === 'string'
           ? form.colors.split(',').map((s) => s.trim()).filter(Boolean)
           : form.colors,
-        images: form.images, // already an array from ImageUploader
+        images: combinedImages, 
       };
+
       if (editProduct) {
         await productsApi.update(editProduct.id, data);
         toast.success('تم التعديل ✦');
@@ -99,6 +106,7 @@ export default function AdminPage() {
       sizes: p.sizes?.join(', ') || '',
       colors: p.colors?.join(', ') || '',
       images: p.images || [],
+      imageUrlsInput: p.images?.join(', ') || '', // وضع الروابط الحالية في خانة النص لتسهيل التعديل
       stock: p.stock, isFeatured: p.isFeatured,
     });
     setShowForm(true);
@@ -202,7 +210,7 @@ export default function AdminPage() {
                       </div>
                     </td>
                     <td className="py-4 text-beige-600">{p.type === 'sneakers' ? 'كوتشي' : p.type === 'tshirt' ? 'تيشرت' : 'بنطلون'}</td>
-                    <td className="py-4 text-beige-600">{p.gender === 'men' ? 'رجالي' : p.gender === 'women' ? 'حريمي' : 'للجنسين'}</td>
+                    <td className="py-4 text-beige-600">{p.gender === 'men' ? 'رجالي' : p.gender === 'women' ? ' ' : 'للجنسين'}</td>
                     <td className="py-4">
                       <span className="font-medium">{Number(p.salePrice || p.price).toLocaleString()}</span>
                       {p.salePrice && <span className="text-xs text-beige-400 line-through mr-1">{Number(p.price).toLocaleString()}</span>}
@@ -255,11 +263,24 @@ export default function AdminPage() {
 
             <div className="px-8 py-6 space-y-5">
 
-              {/* Image uploader — first and prominent */}
+              {/* Image uploader & URL input options */}
               <div>
                 <label className="block text-xs tracking-widest uppercase text-dark-600 mb-3 font-medium">
-                  صور المنتج
+                  صور المنتج (رفع أو روابط مباشرة)
                 </label>
+                
+                {/* حقل إدخال الروابط النصية المباشرة */}
+                <div className="mb-4">
+                  <input
+                    type="text"
+                    value={form.imageUrlsInput}
+                    onChange={(e) => setForm(f => ({ ...f, imageUrlsInput: e.target.value }))}
+                    placeholder="أدخل روابط الصور مفصولة بفاصلة (https://... , https://...)"
+                    className="w-full border border-cream-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-400"
+                  />
+                  <p className="text-[11px] text-beige-500 mt-1">يمكنك لصق روابط مباشرة للصور فاصل بينها بفاصلة (,) بدلاً من الرفع.</p>
+                </div>
+
                 <ImageUploader
                   value={form.images}
                   onChange={(urls) => setForm(f => ({ ...f, images: urls }))}
@@ -319,6 +340,8 @@ export default function AdminPage() {
                     <option value="sneakers">كوتشي</option>
                     <option value="tshirt">تيشرت</option>
                     <option value="pants">بنطلون</option>
+                    <option value="hoodie">هودي</option>
+                    <option value="socks">شرابات</option>
                   </select>
                 </div>
                 <div>
@@ -350,19 +373,11 @@ export default function AdminPage() {
               {/* Colors */}
               <div>
                 <label className="block text-xs tracking-widest uppercase text-dark-600 mb-1.5">
-                  الألوان (hex مفصولة بفاصلة)
+                  الألوان (أسماء أو hex مفصولة بفاصلة)
                 </label>
                 <input value={form.colors} onChange={(e) => setForm(f => ({ ...f, colors: e.target.value }))}
-                  placeholder="#000000, #FFFFFF, #D4A017"
+                  placeholder="أسود, أبيض, بيج أو #000000"
                   className="w-full border border-cream-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-400" />
-                {/* Color preview */}
-                {form.colors && (
-                  <div className="flex gap-2 mt-2">
-                    {form.colors.split(',').map(c => c.trim()).filter(c => c.startsWith('#')).map((c, i) => (
-                      <div key={i} className="w-6 h-6 rounded-full border border-cream-300" style={{ backgroundColor: c }} title={c} />
-                    ))}
-                  </div>
-                )}
               </div>
 
               {/* Featured checkbox */}

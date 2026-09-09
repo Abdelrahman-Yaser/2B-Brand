@@ -3,7 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { CartController } from './cart.controller';
 import { CartService } from './cart.service';
 import { Cart, CartItem } from './cart.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../products/entity/product.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Cart, CartItem, Product])],

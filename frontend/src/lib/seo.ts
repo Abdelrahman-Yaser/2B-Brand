@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   name:        ' Fashion Store',
   nameAr:      'لوكس للملابس',
   url:         process.env.NEXT_PUBLIC_SITE_URL || 'https://2B-store.com',
-  description: 'متجر  للملابس — كوتشي، تيشرتات، وبناطيل رجالي وحريمي. أفضل الماركات بأسعار تناسبك مع توصيل سريع لكل مصر.',
+  description: 'متجر  للملابس — كوتشي، تيشرتات، وبناطيل رجالي و . أفضل الماركات بأسعار تناسبك مع توصيل سريع لكل مصر.',
   descriptionEn: ' Fashion Store — Sneakers, T-Shirts, and Pants for Men & Women. Premium quality at unbeatable prices with fast delivery across Egypt.',
   logo:        '/logo.png',
   twitterHandle: '@2B_store',
@@ -28,7 +28,7 @@ export interface SeoProps {
 }
 
 export function buildTitle(title?: string): string {
-  if (!title) return `${SITE_CONFIG.name} | كوتشي وملابس رجالي وحريمي`;
+  if (!title) return `${SITE_CONFIG.name} | كوتشي وملابس رجالي و `;
   return `${title} | ${SITE_CONFIG.name}`;
 }
 

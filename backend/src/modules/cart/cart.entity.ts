@@ -50,10 +50,10 @@ export class CartItem {
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   price: number;
 
-  @Column()
+  @Column({nullable: true})
   size: string;
 
-  @Column()
+  @Column({nullable: true})
   color: string;
 
   @Column({ default: 1 })

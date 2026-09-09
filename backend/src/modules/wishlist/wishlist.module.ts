@@ -3,7 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { WishlistController } from './wishlist.controller';
 import { WishlistService } from './wishlist.service';
 import { WishlistItem } from './wishlist.entity';
-import { Product } from '../products/product.entity';
+import { Product } from '../products/entity/product.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([WishlistItem, Product])],

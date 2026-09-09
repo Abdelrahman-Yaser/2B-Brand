@@ -2,7 +2,7 @@ import {
   Entity, PrimaryGeneratedColumn, Column,
   CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn
 } from 'typeorm';
-import { Order } from '../orders/order.entity';
+import { Order } from '../orders/entity/order.entity';
 import { User } from '../users/user.entity';
 
 export enum PaymentStatus {

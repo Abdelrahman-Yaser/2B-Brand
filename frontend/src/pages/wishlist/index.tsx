@@ -43,27 +43,20 @@ export default function WishlistPage() {
     setMovingId(item.product_id);
 
     try {
-      // Add to cart
-      await addItem({
-        productId:     product.id,
-        productNameAr: product.nameAr,
-        productNameEn: product.nameEn,
-        productImage:  product.images?.[0] || '',
-        price:         product.salePrice || product.price,
-        size:          product.sizes?.[0] || 'M',
-        color:         product.colors?.[0] || '',
-        quantity:      1,
-      });
-
-      // Remove from wishlist
+      // 1. استدعاء مسار النقل في الباك إند (الذي ينقل للسلة ويحذفه من المفضلة تلقائياً)
       await wishlistApi.moveToCart(product.id);
+
+      // 2. تحديث حالة السلة والمفضلة في الـ Frontend
+      await useCartStore.getState().fetchCart?.(); // تحديث سلة التسوق من السيرفر إن وجد، أو استخدام addItem بحذر
       await fetchWishlist();
+      
       setItems((prev) => prev.filter((i) => i.product_id !== product.id));
 
       toast.success('اتضاف للسلة ✦');
       openCart();
     } catch (err: any) {
-      toast.error(err.response?.data?.message || 'حدث خطأ');
+      console.error("Move to cart error:", err.response?.data || err);
+      toast.error(err.response?.data?.message || 'حدث خطأ أثناء النقل للسلة');
     } finally {
       setMovingId(null);
     }

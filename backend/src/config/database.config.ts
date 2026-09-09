@@ -2,6 +2,25 @@ import { ConfigService } from "@nestjs/config";
 import { TypeOrmModuleOptions } from "@nestjs/typeorm";
 
 export const getDatabaseConfig = (configService: ConfigService): TypeOrmModuleOptions => {
+  const databaseUrl = configService.get<string>('DATABASE_URL');
+
+  // إذا كان رابط Neon موجوداً في ملف .env
+  if (databaseUrl) {
+    return {
+      type: 'postgres',
+      url: databaseUrl,
+      autoLoadEntities: true,
+      synchronize: true,
+      ssl: true,
+      extra: {
+        ssl: {
+          rejectUnauthorized: false,
+        },
+      },
+    };
+  }
+
+  // الإعدادات المحلية القديمة (إذا لم يتم توفير DATABASE_URL)
   return {
     type: 'postgres',
     host: configService.get<string>('DB_HOST', 'localhost'),
@@ -11,8 +30,6 @@ export const getDatabaseConfig = (configService: ConfigService): TypeOrmModuleOp
     database: configService.get<string>('DB_DATABASE', '2B'),
     autoLoadEntities: true,
     synchronize: true,
-    // SSL only needed for managed cloud databases (e.g. production on Railway/Render).
-    // Local Postgres via Docker/Homebrew doesn't support SSL by default.
     ssl: configService.get<string>('NODE_ENV') === 'production'
       ? { rejectUnauthorized: false }
       : false,
