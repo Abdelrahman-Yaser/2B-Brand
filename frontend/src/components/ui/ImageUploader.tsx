@@ -124,7 +124,7 @@ export default function ImageUploader({
       {images.length > 0 && (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {images.map((img, i) => (
-            <div key={i} className="relative aspect-square bg-cream-100 border border-cream-200 overflow-hidden group">
+            <div key={i} className="relative aspect-square bg-white border border-cream-200 overflow-hidden group">
               {/* Preview or final image */}
               {(img.preview || img.url) && !img.error && (
                 <img
@@ -174,7 +174,7 @@ export default function ImageUploader({
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={isUploading}
-              className="aspect-square border-2 border-dashed border-cream-300 flex flex-col items-center justify-center hover:border-gold-400 hover:bg-cream-100 transition-colors disabled:opacity-40"
+              className="aspect-square border-2 border-dashed border-cream-300 flex flex-col items-center justify-center hover:border-gold-400 hover:bg-white transition-colors disabled:opacity-40"
             >
               <Upload size={16} className="text-beige-400 mb-1" />
               <span className="text-[10px] text-beige-400">إضافة</span>

@@ -48,7 +48,7 @@ export default function AccountPage() {
         </div>
 
         {/* User card */}
-        <div className="bg-cream-100 border border-cream-200 p-6 flex items-center justify-between mb-8">
+        <div className="bg-white border border-cream-200 p-6 flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-dark-800 flex items-center justify-center">
               <User size={20} className="text-gold-400" />
@@ -67,13 +67,13 @@ export default function AccountPage() {
 
         {/* Quick links */}
         <div className="grid grid-cols-2 gap-3 mb-8">
-          <Link href="/wishlist" className="bg-cream-100 border border-cream-200 p-4 flex items-center gap-3 hover:border-gold-400 transition-colors group">
+          <Link href="/wishlist" className="bg-white border border-cream-200 p-4 flex items-center gap-3 hover:border-gold-400 transition-colors group">
             <Heart size={18} className="text-red-400" />
             <span className="text-sm text-dark-700 group-hover:text-gold-600 transition-colors">المفضلة</span>
           </Link>
-          <Link href="/products" className="bg-cream-100 border border-cream-200 p-4 flex items-center gap-3 hover:border-gold-400 transition-colors group">
+          <Link href="/products" className="bg-white border border-cream-200 p-4 flex items-center gap-3 hover:border-gold-400 transition-colors group">
             <Package size={18} className="text-gold-500" />
-            <span className="text-sm text-dark-700 group-hover:text-gold-600 transition-colors">تسوق الآن</span>
+            <span className="text-sm text-dark-700 group-hover:text-black transition-colors">تسوق الآن</span>
           </Link>
         </div>
 
@@ -101,7 +101,7 @@ export default function AccountPage() {
           ) : (
             <div className="space-y-3">
               {orders.map((order) => (
-                <div key={order.id} className="bg-cream-100 border border-cream-200 p-5">
+                <div key={order.id} className="bg-white border border-cream-200 p-5">
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <p className="font-medium text-dark-800 text-sm">{order.orderNumber}</p>

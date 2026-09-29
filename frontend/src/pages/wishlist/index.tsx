@@ -73,7 +73,7 @@ export default function WishlistPage() {
   if (!user) return null;
 
   return (
-    <main className="min-h-screen bg-cream-50 pt-28 pb-16">
+    <main className="min-h-screen bg-white pt-28 pb-16">
       <div className="max-w-5xl mx-auto px-6">
 
         {/* Header */}
@@ -104,20 +104,20 @@ export default function WishlistPage() {
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-cream-200 animate-pulse aspect-[3/4]" />
+              <div key={i} className="bg-black text-whiteanimate-pulse aspect-[3/4]" />
             ))}
           </div>
         ) : items.length === 0 ? (
           /* Empty state */
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="w-20 h-20 bg-cream-200 flex items-center justify-center mb-6">
+            <div className="w-20 h-20 bg-cream-200 flex items-center  rounded justify-center mb-6">
               <Heart size={32} className="text-cream-400" />
             </div>
             <h2 className="font-display text-2xl text-dark-800 mb-3">المفضلة فاضية</h2>
             <p className="text-beige-500 text-sm mb-8">
               احفظ المنتجات اللي عجبتك عشان ترجعلها بعدين
             </p>
-            <Link href="/products" className="btn-luxury flex items-center gap-2">
+            <Link href="/products" className="bg-black text-white rounded flex items-center gap-2 px-4 py-2 text-sm hover:bg-gold-600 transition-colors">
               <ShoppingBag size={16} />
               ابدأ التسوق
             </Link>
@@ -131,10 +131,10 @@ export default function WishlistPage() {
                 const isMoving = movingId === item.product_id;
 
                 return (
-                  <div key={item.id} className="group relative bg-cream-100 border border-cream-200">
+                  <div key={item.id} className="group relative bg-white border border-cream-200">
                     {/* Image */}
                     <Link href={`/products/${product.id}`} className="block">
-                      <div className="aspect-[3/4] overflow-hidden bg-cream-200 relative">
+                      <div className="aspect-[3/4] overflow-hidden bg-black text-white relative">
                         {product.images?.[0] ? (
                           <img
                             src={product.images[0]}
@@ -221,7 +221,7 @@ export default function WishlistPage() {
 
             {/* Bottom CTA */}
             <div className="mt-10 text-center">
-              <Link href="/products" className="btn-outline inline-flex items-center gap-2 text-xs">
+              <Link href="/products" className="bg-black text-white inline-flex items-center gap-2 text-xs">
                 <ArrowLeft size={14} />
                 متابعة التسوق
               </Link>

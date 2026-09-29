@@ -30,7 +30,7 @@ export default function PaymentSuccessPage() {
         <p className="text-beige-500 text-sm mb-2">شكراً لطلبك من 2B</p>
 
         {order && (
-          <div className="bg-cream-100 border border-cream-200 p-5 my-6 text-right">
+          <div className="bg-white border border-cream-200 p-5 my-6 text-right">
             <div className="flex items-center gap-2 mb-3">
               <Package size={16} className="text-gold-500" />
               <span className="text-xs tracking-widest uppercase text-dark-700 font-medium">تفاصيل الطلب</span>
@@ -59,7 +59,7 @@ export default function PaymentSuccessPage() {
 
         <div className="flex gap-3">
           <Link href="/account" className="btn-luxury flex-1 text-xs">طلباتي</Link>
-          <Link href="/products" className="btn-outline flex-1 text-xs">متابعة التسوق</Link>
+          <Link href="/products" className="bg-black text-white flex-1 text-xs">متابعة التسوق</Link>
         </div>
       </div>
     </main>

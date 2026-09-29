@@ -123,7 +123,7 @@ export default function AdminCouponsTab() {
             { label: 'مرات الاستخدام', value: stats.totalUsages },
             { label: 'إجمالي الخصومات', value: `${Number(stats.totalSaved).toLocaleString()} ج.م` },
           ].map(({ label, value }) => (
-            <div key={label} className="bg-cream-100 border border-cream-200 p-4">
+            <div key={label} className="bg-white border border-cream-200 p-4">
               <p className="font-display text-2xl text-dark-800">{value}</p>
               <p className="text-xs text-beige-500 mt-1">{label}</p>
             </div>
@@ -141,7 +141,7 @@ export default function AdminCouponsTab() {
 
       {/* Table */}
       {loading ? (
-        <div className="space-y-3">{[...Array(4)].map((_,i) => <div key={i} className="h-14 bg-cream-200 animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(4)].map((_,i) => <div key={i} className="h-14 white animate-pulse" />)}</div>
       ) : coupons.length === 0 ? (
         <div className="text-center py-16 border border-dashed border-cream-300 text-beige-400">
           <Tag size={32} className="mx-auto mb-3 text-cream-300" />
@@ -163,7 +163,7 @@ export default function AdminCouponsTab() {
             </thead>
             <tbody>
               {coupons.map((c) => (
-                <tr key={c.id} className="border-b border-cream-100 hover:bg-cream-100 transition-colors">
+                <tr key={c.id} className="border-b border-cream-100 hover:bg-white transition-colors">
                   <td className="py-3 pr-2">
                     <div className="flex items-center gap-2">
                       <span className="font-mono font-bold text-dark-800 tracking-widest">{c.code}</span>
@@ -307,7 +307,7 @@ export default function AdminCouponsTab() {
                 <button onClick={handleSave} className="btn-luxury flex-1">
                   {editId ? 'حفظ التعديلات' : 'إنشاء الكوبون ✦'}
                 </button>
-                <button onClick={() => setShowForm(false)} className="btn-outline flex-1">إلغاء</button>
+                <button onClick={() => setShowForm(false)} className="bg-black text-white flex-1">إلغاء</button>
               </div>
             </div>
           </div>

@@ -32,7 +32,7 @@ const KpiCard = ({
   icon: any; label: string; value: string | number;
   sub?: string; growth?: number; color?: string;
 }) => (
-  <div className="bg-cream-100 border border-cream-200 p-5">
+  <div className="bg-white border border-cream-200 p-5">
     <div className="flex items-start justify-between mb-3">
       <Icon size={20} className={color} />
       {growth !== undefined && (
@@ -152,7 +152,7 @@ export default function AnalyticsDashboard() {
             </div>
 
             {/* ── Revenue chart ── */}
-            <div className="bg-cream-100 border border-cream-200 p-6 mb-6">
+            <div className="bg-white border border-cream-200 p-6 mb-6">
               <div className="flex items-start justify-between mb-6 flex-wrap gap-3">
                 <SectionTitle en="Revenue" ar="الإيرادات والطلبات" />
                 <div className="flex gap-2">
@@ -193,7 +193,7 @@ export default function AnalyticsDashboard() {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
 
               {/* By Category */}
-              <div className="bg-cream-100 border border-cream-200 p-6">
+              <div className="bg-white border border-cream-200 p-6">
                 <SectionTitle en="By Category" ar="المبيعات حسب النوع" />
                 <ResponsiveContainer width="100%" height={200}>
                   <BarChart data={data?.byCategory || []}
@@ -213,7 +213,7 @@ export default function AnalyticsDashboard() {
               </div>
 
               {/* Orders by status — Pie */}
-              <div className="bg-cream-100 border border-cream-200 p-6">
+              <div className="bg-white border border-cream-200 p-6">
                 <SectionTitle en="Order Status" ar="حالات الطلبات" />
                 {(data?.byStatus || []).length === 0 ? (
                   <div className="h-48 flex items-center justify-center text-beige-400 text-sm">
@@ -251,7 +251,7 @@ export default function AnalyticsDashboard() {
             </div>
 
             {/* ── Top Products ── */}
-            <div className="bg-cream-100 border border-cream-200 p-6 mb-6">
+            <div className="bg-white border border-cream-200 p-6 mb-6">
               <SectionTitle en="Top Products" ar="أكثر المنتجات مبيعاً" />
               {(data?.topProducts || []).length === 0 ? (
                 <p className="text-beige-400 text-sm text-center py-8">مفيش مبيعات لسه</p>
@@ -294,7 +294,7 @@ export default function AnalyticsDashboard() {
             <div className="grid md:grid-cols-2 gap-6">
 
               {/* Recent Orders */}
-              <div className="bg-cream-100 border border-cream-200 p-6">
+              <div className="bg-white border border-cream-200 p-6">
                 <SectionTitle en="Recent Orders" ar="آخر الطلبات" />
                 <div className="space-y-2">
                   {(data?.recentOrders || []).map((o: any) => (
@@ -330,7 +330,7 @@ export default function AnalyticsDashboard() {
               </div>
 
               {/* Most Wishlisted */}
-              <div className="bg-cream-100 border border-cream-200 p-6">
+              <div className="bg-white border border-cream-200 p-6">
                 <SectionTitle en="Most Loved" ar="الأكثر في المفضلة ♥" />
                 <div className="space-y-3">
                   {(data?.wishlisted || []).map((w: any, i: number) => (

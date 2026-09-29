@@ -115,7 +115,7 @@ export default function ProductReviews({ productId }: Props) {
         )}
         {user && myReview && (
           <div className="flex gap-2">
-            <button onClick={() => setShowForm(!showForm)} className="btn-outline text-xs flex items-center gap-2">
+            <button onClick={() => setShowForm(!showForm)} className="bg-black text-white text-xs flex items-center gap-2">
               <Pencil size={13} /> تعديل
             </button>
             <button onClick={handleDelete} className="text-red-400 hover:text-red-600 border border-red-200 px-3 py-1.5 text-xs transition-colors">
@@ -127,7 +127,7 @@ export default function ProductReviews({ productId }: Props) {
 
       {/* Rating breakdown */}
       {data && data.total > 0 && (
-        <div className="bg-cream-100 border border-cream-200 p-6 mb-8">
+        <div className="bg-white border border-cream-200 p-6 mb-8">
           <RatingBreakdown
             breakdown={data.ratingBreakdown}
             total={data.total}
@@ -138,7 +138,7 @@ export default function ProductReviews({ productId }: Props) {
 
       {/* Write / edit review form */}
       {showForm && user && (
-        <div className="bg-cream-100 border border-cream-200 p-6 mb-8 animate-fade-up">
+        <div className="bg-white border border-cream-200 p-6 mb-8 animate-fade-up">
           <h3 className="text-sm tracking-widest uppercase text-dark-700 font-medium mb-5">
             {myReview ? 'تعديل تقييمك' : 'إضافة تقييم جديد'}
           </h3>
@@ -172,7 +172,7 @@ export default function ProductReviews({ productId }: Props) {
               {submitting ? <Loader2 size={14} className="animate-spin" /> : null}
               {submitting ? 'جاري الإرسال...' : myReview ? 'حفظ التعديل' : 'نشر التقييم ✦'}
             </button>
-            <button onClick={() => setShowForm(false)} className="btn-outline flex-1">
+            <button onClick={() => setShowForm(false)} className="bg-black text-white flex-1">
               إلغاء
             </button>
           </div>
@@ -181,7 +181,7 @@ export default function ProductReviews({ productId }: Props) {
 
       {/* Not logged in prompt */}
       {!user && (
-        <div className="bg-cream-100 border border-cream-200 p-5 mb-8 text-center">
+        <div className="bg-white border border-cream-200 p-5 mb-8 text-center">
           <p className="text-sm text-beige-600">
             <a href="/auth/login" className="text-gold-500 hover:underline font-medium">سجل دخول</a>
             {' '}عشان تكتب تقييم
@@ -193,7 +193,7 @@ export default function ProductReviews({ productId }: Props) {
       {loading ? (
         <div className="space-y-4">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-24 bg-cream-200 animate-pulse" />
+            <div key={i} className="h-24 bg-black text-white animate-pulse" />
           ))}
         </div>
       ) : !data || data.total === 0 ? (
@@ -252,7 +252,7 @@ export default function ProductReviews({ productId }: Props) {
                     }
                     مفيد
                     {review.helpfulCount > 0 && (
-                      <span className="bg-cream-200 px-1.5 py-0.5 rounded-sm">
+                      <span className="bg-black text-white px-1.5 py-0.5 rounded-sm">
                         {review.helpfulCount}
                       </span>
                     )}

@@ -4,11 +4,11 @@
 @tailwind utilities;
 
 :root {
-  --cream-bg: #FAF5E8;
-  --cream-light: #FDFBF5;
-  --gold: #D4A017;
-  --gold-light: #F0C040;
-  --beige: #EDE0C8;
+  --cream-bg: #fffdf7;
+  --cream-light: #FFF9F0;
+  --gold: #2C2420;
+  --gold-light: #2C2420;
+  --beige: #ffffff;
   --text-dark: #2C2420;
   --text-muted: #7C6840;
 }
@@ -28,7 +28,7 @@ body {
 
 /* Luxury scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #FAF5E8; }
+::-webkit-scrollbar-track { background: #FFF9F0; }
 ::-webkit-scrollbar-thumb { background: #D4B87A; border-radius: 3px; }
 
 /* Gold divider */
@@ -46,10 +46,10 @@ body {
   transform: translateY(-1px);
 }
 
-.btn-outline {
+.bg-black text-white {
   @apply border border-gold-500 text-gold-500 px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
 }
-.btn-outline:hover {
+.bg-black text-white:hover {
   @apply bg-gold-500 text-cream-50;
 }
 

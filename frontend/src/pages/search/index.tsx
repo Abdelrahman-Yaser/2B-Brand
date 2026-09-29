@@ -46,7 +46,7 @@ export default function SearchPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="كوتشي، تيشرت، بنطلون..."
-            className="w-full border border-cream-300 bg-cream-100 pr-12 pl-10 py-4 text-sm focus:outline-none focus:border-gold-400 transition-colors"
+            className="w-full border border-cream-300 bg-white pr-12 pl-10 py-4 text-sm focus:outline-none focus:border-gold-400 transition-colors"
           />
           {query && (
             <button onClick={() => setQuery('')}
@@ -70,7 +70,7 @@ export default function SearchPage() {
             <p className="text-xs text-beige-500 mb-4 tracking-wide">{results.length} نتيجة</p>
             {results.map((p) => (
               <Link key={p.id} href={`/products/${p.id}`}
-                className="flex items-center gap-4 p-4 bg-cream-100 hover:bg-cream-200 border border-cream-200 transition-colors group">
+                className="flex items-center gap-4 p-4 bg-white hover:bg-cream-200 border border-cream-200 transition-colors group">
                 <div className="w-14 h-14 bg-cream-200 flex-shrink-0 overflow-hidden">
                   {p.images?.[0] && (
                     <img src={p.images[0]} alt={p.nameAr} className="w-full h-full object-cover" />

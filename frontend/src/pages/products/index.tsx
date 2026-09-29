@@ -89,7 +89,7 @@ useEffect(() => {
         description={`تسوق ${pageTitle} من متجر 2B. أجود الماركات في الهودي، البناطيل، التيشرتات والشرابات. توصيل سريع لمصر.`}
         url={`/products${filters.gender ? `?gender=${filters.gender}` : filters.type ? `?type=${filters.type}` : ''}`}
       />
-    <main className="min-h-screen bg-cream-50 pt-28 pb-16">
+    <main className="min-h-screen bg-white pt-28 pb-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="border-b border-cream-200 pb-6 mb-8">
@@ -160,7 +160,7 @@ useEffect(() => {
                 placeholder="ابحث عن منتج..."
                 value={filters.search}
                 onChange={(e) => { setFilters(f => ({ ...f, search: e.target.value })); setPage(1); }}
-                className="flex-1 border border-cream-300 bg-cream-50 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400"
+                className="flex-1 border border-cream-300  px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400"
               />
               <button onClick={() => setShowFilters(!showFilters)}
                 className="md:hidden border border-cream-300 px-4 py-2.5 flex items-center gap-2 text-sm text-dark-700">
@@ -171,7 +171,7 @@ useEffect(() => {
             {loading ? (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="bg-cream-200 animate-pulse aspect-[3/4]" />
+                  <div key={i} className="bg-black text-white animate-pulse aspect-[3/4]" />
                 ))}
               </div>
             ) : products.length === 0 ? (

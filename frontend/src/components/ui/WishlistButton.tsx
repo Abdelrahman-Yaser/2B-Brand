@@ -66,7 +66,7 @@ export default function WishlistButton({
       <button
         onClick={handleClick}
         disabled={isLoading}
-        className={`flex items-center gap-2 border transition-all duration-300 px-4 py-2.5 text-sm disabled:opacity-50 ${
+        className={`flex items-center gap-2 border rounded-ms transition-all duration-300 px-4 py-2.5 text-sm disabled:opacity-50 ${
           inWishlist
             ? 'bg-red-50 border-red-200 text-red-500 hover:bg-red-100'
             : 'border-cream-300 text-dark-700 hover:border-gold-400 hover:text-gold-500'

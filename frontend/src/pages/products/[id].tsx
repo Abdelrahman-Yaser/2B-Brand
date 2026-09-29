@@ -1,262 +1,860 @@
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';  
-import { ShoppingBag, Heart, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { productsApi } from '../../axios/api';
-import StarRating from '../../components/ui/StarRating';
+import { useRouter } from 'next/router';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Info,
+  MessageCircle,
+  ShoppingBag,
+} from 'lucide-react';
+
 import SeoHead from '../../components/seo/SeoHead';
-import { buildProductSchema, buildBreadcrumbSchema, SITE_CONFIG } from '../../lib/seo';
+import StarRating from '../../components/ui/StarRating';
 import WishlistButton from '../../components/ui/WishlistButton';
 import ProductReviews from '../../components/product/ProductReviews';
-import { useCartStore } from '../../lib/store';
+import {
+  buildProductSchema,
+  buildBreadcrumbSchema,
+  SITE_CONFIG,
+} from '../../lib/seo';
+import { useCartStore, useAuthStore } from '../../lib/store';
+import api from '../../axios/api';
 import toast from 'react-hot-toast';
+
+// غيّر الرقم ده لرقم الواتساب بتاعك
+const WHATSAPP_NUMBER = '201027427662';
 
 export default function ProductDetailPage() {
   const router = useRouter();
-  const { id } = router.query;
+
+  const { addItem } = useCartStore();
+  const { user } = useAuthStore();
+
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedImage, setSelectedImage] = useState(0);
+  const [notFound, setNotFound] = useState(false);
+
+  const [activeImage, setActiveImage] = useState(0);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
-  const { addItem } = useCartStore();
+  const [adding, setAdding] = useState(false);
 
-  // 💡 دالة الأمان لفصل المقاسات والألوان بناءً على المسافات أو الفواصل بدقة
-  const safeParseArray = (data: any): string[] => {
-    if (!data) return [];
-    if (Array.isArray(data)) return data;
-    if (typeof data === 'string') {
-      return data.trim().split(/[\s,]+/).filter((item) => item && item.trim() !== '');
-    }
-    return [];
-  };
+  const touchStartX = useRef<number | null>(null);
+
+  const id =
+    typeof router.query.id === 'string'
+      ? router.query.id
+      : '';
+
+  // ─────────────────────────────────────────────
+  // جلب المنتج
+  // ─────────────────────────────────────────────
 
   useEffect(() => {
-    if (!id) return;
-    productsApi.getOne(id as string)
-      .then((res) => { 
-        setProduct(res.data); 
-        setLoading(false); 
+    if (!router.isReady || !id) return;
+
+    setLoading(true);
+    setNotFound(false);
+
+    api
+      .get(`/products/${id}`)
+      .then((res) => {
+        const p = res.data;
+
+        setProduct(p);
+        setActiveImage(0);
+        setSelectedSize(p.sizes?.[0] || '');
+        setSelectedColor(p.colors?.[0] || '');
       })
-      .catch(() => setLoading(false));
-  }, [id]);
+      .catch(() => {
+        setNotFound(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [router.isReady, id]);
 
-  // تجهيز المصفوفات بأمان تام
-  const parsedImages = product ? safeParseArray(product.images) : [];
-  const parsedSizes = product ? safeParseArray(product.sizes) : [];
-  const parsedColors = product ? safeParseArray(product.colors) : [];
-const handleAddToCart = async () => {
-    // 1. التأكد الحتمي من اختيار المقاس إذا كانت مصفوفة المقاسات موجودة
-    if (parsedSizes.length > 0 && !selectedSize) {
-      toast.error('من فضلك اختر المقاس أولاً');
+  // ─────────────────────────────────────────────
+  // Loading
+  // ─────────────────────────────────────────────
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-white pt-28 pb-16">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10">
+          <div className="aspect-[3/4] bg-black text-white animate-pulse rounded-xl" />
+
+          <div className="space-y-4">
+            <div className="h-10 bg-black text-white animate-pulse w-3/4" />
+            <div className="h-8 bg-black text-white animate-pulse w-1/3" />
+            <div className="h-24 bg-black text-white animate-pulse" />
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // Product not found
+  // ─────────────────────────────────────────────
+
+  if (notFound || !product) {
+    return (
+      <main className="min-h-screen bg-white pt-28 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-beige-600 mb-4">
+            المنتج مش موجود
+          </p>
+
+          <Link
+            href="/products"
+            className="btn-luxury"
+          >
+            رجوع للمنتجات
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  // ─────────────────────────────────────────────
+  // Values
+  // ─────────────────────────────────────────────
+
+  const images: string[] = (product.images || []).filter(Boolean);
+
+  const price = Number(product.price);
+
+  const salePrice = product.salePrice
+    ? Number(product.salePrice)
+    : null;
+
+  const hasDiscount =
+    salePrice !== null && salePrice < price;
+
+  const discountPercent = hasDiscount
+    ? Math.round(
+        (1 - (salePrice as number) / price) * 100
+      )
+    : 0;
+
+  const finalPrice = hasDiscount
+    ? (salePrice as number)
+    : price;
+
+  const outOfStock = product.stock === 0;
+
+  // ─────────────────────────────────────────────
+  // Gallery
+  // ─────────────────────────────────────────────
+
+  const goPrev = () => {
+    setActiveImage((i) =>
+      i === 0 ? images.length - 1 : i - 1
+    );
+  };
+
+  const goNext = () => {
+    setActiveImage((i) =>
+      i === images.length - 1 ? 0 : i + 1
+    );
+  };
+
+  // ─────────────────────────────────────────────
+  // Mobile swipe
+  // ─────────────────────────────────────────────
+
+  const handleTouchEnd = (
+    e: React.TouchEvent
+  ) => {
+    if (
+      touchStartX.current === null ||
+      images.length < 2
+    ) {
       return;
     }
 
-    // 2. التأكد الحتمي من اختيار اللون إذا كانت مصفوفة الألوان موجودة
-    if (parsedColors.length > 0 && !selectedColor) {
-      toast.error('من فضلك اختر اللون أولاً');
+    const diff =
+      e.changedTouches[0].clientX -
+      touchStartX.current;
+
+    if (Math.abs(diff) > 40) {
+      diff > 0 ? goPrev() : goNext();
+    }
+
+    touchStartX.current = null;
+  };
+
+  // ─────────────────────────────────────────────
+  // Add to cart
+  // ─────────────────────────────────────────────
+
+  const handleAddToCart = async () => {
+    if (!user) {
+      toast('سجّل دخول عشان تضيف للسلة', {
+        icon: '🛍️',
+      });
+
+      router.push(
+        `/auth/login?redirect=${encodeURIComponent(
+          router.asPath
+        )}`
+      );
+
       return;
     }
+
+    if (
+      product.sizes?.length &&
+      !selectedSize
+    ) {
+      toast.error('اختار المقاس الأول');
+      return;
+    }
+
+    setAdding(true);
 
     try {
-  console.log("Data to send:", { 
-  productId: product.id, 
-  name: product.nameAr, 
-  size: selectedSize, 
-  color: selectedColor // ضفنا اللون هنا عشان يطبع قدامك
-});
-      // إرسال البيانات الخاصة بالمنتج الحالي حصراً
       await addItem({
         productId: product.id,
-        productNameAr: product.nameAr,
-        productNameEn: product.nameEn,
-        productImage: parsedImages[selectedImage] || parsedImages[0] || '',
-        price: Number(product.salePrice) || Number(product.price),
         size: selectedSize,
         color: selectedColor,
         quantity: 1,
       });
-      toast.success('اتضاف للسلة ✦');
-    } catch (error) {
-      toast.error('حصلت مشكلة أثناء الإضافة');
+    } finally {
+      setAdding(false);
     }
   };
 
-  if (loading) return (
-    <main className="min-h-screen bg-cream-50 pt-28 flex items-center justify-center">
-      <div className="w-8 h-8 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
-    </main>
-  );
+  // ─────────────────────────────────────────────
+  // WhatsApp
+  // ─────────────────────────────────────────────
 
-  if (!product) return (
-    <main className="min-h-screen bg-cream-50 pt-28 text-center py-20">
-      <p className="text-beige-500">المنتج مش موجود</p>
-      <Link href="/products" className="btn-luxury mt-4 inline-block">رجوع</Link>
-    </main>
-  );
+  const handleWhatsApp = () => {
+    const lines = [
+      'مرحباً، أريد طلب المنتج التالي من 2B:',
+      '',
+      `📦 المنتج: ${product.nameAr}`,
+      ...(selectedSize
+        ? [`📏 المقاس: ${selectedSize}`]
+        : []),
+      ...(selectedColor
+        ? [`🎨 اللون: ${selectedColor}`]
+        : []),
+      `💰 السعر: ${finalPrice.toLocaleString()} ج.م`,
+      `🔗 ${window.location.href}`,
+    ];
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        lines.join('\n')
+      )}`,
+      '_blank'
+    );
+  };
+
+  // ─────────────────────────────────────────────
+  // SEO
+  // ─────────────────────────────────────────────
 
   const productUrl = `/products/${product.id}`;
+
   const schemas = [
-    buildProductSchema(product, `${SITE_CONFIG.url}${productUrl}`),
+    buildProductSchema(
+      product,
+      `${SITE_CONFIG.url}${productUrl}`
+    ),
+
     buildBreadcrumbSchema([
-      { name: 'الرئيسية', url: SITE_CONFIG.url },
-      { name: 'المنتجات', url: `${SITE_CONFIG.url}/products` },
-      { name: product.nameAr, url: `${SITE_CONFIG.url}${productUrl}` },
+      {
+        name: 'الرئيسية',
+        url: SITE_CONFIG.url,
+      },
+      {
+        name: 'المنتجات',
+        url: `${SITE_CONFIG.url}/products`,
+      },
+      {
+        name: product.nameAr,
+        url: `${SITE_CONFIG.url}${productUrl}`,
+      },
     ]),
   ];
+
+  // ─────────────────────────────────────────────
+  // Render
+  // ─────────────────────────────────────────────
 
   return (
     <>
       <SeoHead
-        title={`${product.nameAr} | ${product.nameEn} — 2B`}
-        description={product.descriptionAr || `اشتري ${product.nameAr} من متجر 2B. ${product.nameEn} — جودة عالية وسعر منافس.`}
-        image={parsedImages[0]}
+        title={`${product.nameAr} | ${product.nameEn}`}
+        description={
+          product.descriptionAr ||
+          `اشتري ${product.nameAr} من متجر 2B. ${product.nameEn} — جودة عالية وسعر منافس.`
+        }
+        image={images[0]}
         url={productUrl}
         type="product"
         product={{
-          price: product.salePrice || product.price,
+          price: finalPrice,
           currency: 'EGP',
-          availability: product.stock > 0 ? 'in stock' : 'out of stock',
+          availability: outOfStock
+            ? 'out of stock'
+            : 'in stock',
           condition: 'new',
         }}
         schemaJson={schemas}
       />
-      <main className="min-h-screen bg-cream-50 pt-24 pb-16">
-        <div className="max-w-6xl mx-auto px-6">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-beige-500 mb-8" dir="rtl">
-            <Link href="/" className="hover:text-gold-500 transition-colors">الرئيسية</Link>
-            <span>/</span>
-            <Link href="/products" className="hover:text-gold-500 transition-colors">المنتجات</Link>
-            <span>/</span>
-            <span className="text-dark-700">{product.nameAr}</span>
-          </div>
 
-          <div className="grid md:grid-cols-2 gap-12" dir="rtl">
-            {/* Images */}
-            <div className="space-y-3">
-              <div className="aspect-square bg-cream-100 overflow-hidden">
-                <img src={parsedImages[selectedImage] || ''}
-                  alt={product.nameAr} className="w-full h-full object-cover" />
+      <main className="min-h-screen bg-white pt-28 pb-16">
+        <div className="max-w-7xl mx-auto px-6">
+          
+          {/* ───────────────────────────────────── */}
+          {/* Product Main Section */}
+          {/* ───────────────────────────────────── */}
+
+          <div className="flex flex-col md:flex-rowx-32 items-start w-full md:w-1/2 gap-10">
+
+            {/* ─────────────────────────────── */}
+            {/* Gallery */}
+            {/* ─────────────────────────────── */}
+
+            <div className="flex flex-col md:flex-row gap-5 lg:ml-10">
+
+              {/* Main Image */}
+              <div className="order-1 md:order-2 flex-1 min-w-0">
+                <div
+                  className="
+                    relative
+                    aspect-[3/4]
+                    bg-black
+                    overflow-hidden
+                    rounded-xl
+                  "
+                  onTouchStart={(e) => {
+                    touchStartX.current =
+                      e.touches[0].clientX;
+                  }}
+                  onTouchEnd={handleTouchEnd}
+                >
+                  {images.length > 0 ? (
+                    <img
+                      key={activeImage}
+                      src={images[activeImage]}
+                      alt={product.nameAr}
+                      className="
+                        w-full
+                        h-full
+                        object-cover
+                        animate-fade-in
+                      "
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-beige-400 text-sm">
+                      مفيش صورة للمنتج
+                    </div>
+                  )}
+
+                  {/* Wishlist */}
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm">
+                    <WishlistButton
+                      productId={product.id}
+                      productName={product.nameAr}
+                      size="md"
+                    />
+                  </div>
+
+                  {/* Arrows */}
+                  {images.length > 1 && (
+                    <>
+                      <button
+                        onClick={goPrev}
+                        aria-label="الصورة السابقة"
+                        className="
+                          absolute
+                          right-3
+                          top-1/2
+                          -translate-y-1/2
+                          w-9
+                          h-9
+                          rounded-full
+                          bg-white/85
+                          hover:bg-white
+                          flex
+                          items-center
+                          justify-center
+                          shadow-sm
+                          transition-colors
+                        "
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+
+                      <button
+                        onClick={goNext}
+                        aria-label="الصورة التالية"
+                        className="
+                          absolute
+                          left-3
+                          top-1/2
+                          -translate-y-1/2
+                          w-9
+                          h-9
+                          rounded-full
+                          bg-white/85
+                          hover:bg-white
+                          flex
+                          items-center
+                          justify-center
+                          shadow-sm
+                          transition-colors
+                        "
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+
+                      <span className="
+                        absolute
+                        bottom-3
+                        left-1/2
+                        -translate-x-1/2
+                        text-[11px]
+                        bg-dark-900/70
+                        text-white
+                        px-2.5
+                        py-1
+                        rounded-full
+                      ">
+                        {activeImage + 1} / {images.length}
+                      </span>
+                    </>
+                  )}
+                </div>
               </div>
-              {parsedImages.length > 1 && (
-                <div className="flex gap-2 overflow-x-auto">
-                  {parsedImages.map((img: string, i: number) => (
-                    <button key={i} onClick={() => setSelectedImage(i)}
-                      className={`w-16 h-16 flex-shrink-0 overflow-hidden border-2 transition-colors ${
-                        selectedImage === i ? 'border-gold-500' : 'border-transparent'
-                      }`}>
-                      <img src={img} alt="" className="w-full h-full object-cover" />
+
+              {/* ───────────────────────────── */}
+              {/* Thumbnails */}
+              {/* ───────────────────────────── */}
+
+              {images.length > 1 && (
+                <div
+                  className="
+                    order-2
+                    md:order-1
+                    flex
+                    md:flex-col
+                    gap-3
+                    overflow-x-auto
+                    md:overflow-y-auto
+                    md:max-h-[640px]
+                    md:w-20
+                    flex-shrink-0
+                    pb-1
+                  "
+                >
+                  {images.map((src, i) => (
+                    <button
+                      key={`${src}-${i}`}
+                      onClick={() =>
+                        setActiveImage(i)
+                      }
+                      aria-label={`صورة ${i + 1}`}
+                      className={`
+                        flex-shrink-0
+                        w-16
+                        h-20
+                        md:w-20
+                        md:h-24
+                        overflow-hidden
+                        rounded-lg
+                        border-2
+                        transition-all
+                        ${
+                          i === activeImage
+                            ? 'border-dark-900'
+                            : 'border-transparent opacity-60 hover:opacity-100'
+                        }
+                      `}
+                    >
+                      <img
+                        src={src}
+                        alt=""
+                        className="
+                          w-full
+                          h-full
+                          object-cover
+                        "
+                      />
                     </button>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* Info */}
-            <div className="py-4">
-              <p className="text-gold-500 text-xs tracking-widest uppercase mb-2">
-                {product.type === 'sneakers' ? 'كوتشي' : product.type === 'tshirt' ? 'تيشرت' : 'بنطلون'}
-                {' · '}
-                {product.gender === 'men' ? 'رجالي' : product.gender === 'women' ? ' ' : 'للجنسين'}
-              </p>
-              <h1 className="font-display text-3xl text-dark-800 mb-1">{product.nameAr}</h1>
-              <p className="text-beige-500 text-sm tracking-wide mb-3">{product.nameEn}</p>
+            {/* ─────────────────────────────── */}
+            {/* Product Details */}
+            {/* ─────────────────────────────── */}
+
+            <div className="pt-2">
+
+              {/* Product Title */}
+              <h1 className="
+                font-display
+                text-3xl
+                md:text-4xl
+                text-dark-900
+                leading-tight
+              ">
+                {product.nameAr}
+              </h1>
+
+              {/* English Name */}
+              {product.nameEn && (
+                <p className="text-beige-500 text-sm mt-1">
+                  {product.nameEn}
+                </p>
+              )}
+
+              {/* Rating */}
               {product.reviewCount > 0 && (
-                <div className="flex items-center gap-2 mb-4">
-                  <StarRating value={product.avgRating} size="sm" />
-                  <span className="text-xs text-beige-500">({product.reviewCount} تقييم)</span>
+                <div className="flex items-center gap-2 mt-3">
+                  <StarRating
+                    value={product.avgRating}
+                    size="sm"
+                  />
+
+                  <span className="text-xs text-beige-500">
+                    ({product.reviewCount} تقييم)
+                  </span>
                 </div>
               )}
 
-              <div className="flex items-baseline gap-3 mb-8">
-                <span className="font-display text-3xl text-dark-800">
-                  {(Number(product.salePrice) || Number(product.price)).toLocaleString()} ج.م
+              {/* Price */}
+              <div className="
+                flex
+                items-center
+                gap-3
+                mt-5
+                flex-wrap
+              ">
+                <span
+                  className={`
+                    text-3xl
+                    font-bold
+                    ${
+                      hasDiscount
+                        ? 'text-red-600'
+                        : 'text-dark-900'
+                    }
+                  `}
+                >
+                  {finalPrice.toLocaleString()} ج.م
                 </span>
-                {product.salePrice && (
-                  <span className="text-beige-400 text-lg line-through">{Number(product.price).toLocaleString()} ج.م</span>
+
+                {hasDiscount && (
+                  <>
+                    <span className="
+                      text-lg
+                      text-beige-400
+                      line-through
+                    ">
+                      {price.toLocaleString()} ج.م
+                    </span>
+
+                    <span className="
+                      bg-red-600
+                      text-white
+                      text-xs
+                      font-bold
+                      px-2
+                      py-1
+                    ">
+                      -{discountPercent}%
+                    </span>
+                  </>
                 )}
-              </div>
-
-              <div className="gold-divider mb-8" />
-
-              {/* Sizes */}
-              {parsedSizes.length > 0 && (
-                <div className="mb-6">
-                  <p className="text-xs tracking-widest uppercase text-dark-700 mb-3 font-medium">
-                    المقاس {selectedSize && <span className="text-gold-500">— {selectedSize}</span>}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {parsedSizes.map((size: string) => (
-                      <button key={size} onClick={() => setSelectedSize(size)}
-                        className={`min-w-[44px] h-10 px-3 text-sm border transition-all ${
-                          selectedSize === size
-                            ? 'bg-dark-800 border-dark-800 text-cream-100'
-                            : 'border-cream-300 text-dark-700 hover:border-gold-400'
-                        }`}>
-                        {size}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Colors */}
-{/* Colors */}
-              {parsedColors.length > 0 && (
-                <div className="mb-8">
-                  <p className="text-xs tracking-widest uppercase text-dark-700 mb-3 font-medium">
-                    اللون {selectedColor && <span className="text-gold-500">— {selectedColor}</span>}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {parsedColors.map((color: string) => {
-                      const isHex = color.startsWith('#');
-                      return (
-                        <button key={color} onClick={() => setSelectedColor(color)}
-                          title={color}
-                          className={`px-3 py-2 text-xs border transition-all flex items-center gap-1.5 ${
-                            selectedColor === color ? 'border-gold-500 bg-dark-800 text-cream-100' : 'border-cream-300 text-dark-700 bg-white'
-                          }`}>
-                          {isHex && <span className="w-3 h-3 rounded-full border border-cream-300 inline-block" style={{ backgroundColor: color }} />}
-                          {color}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Add to cart + Wishlist */}
-              <div className="flex gap-3 items-stretch">
-                <button onClick={handleAddToCart}
-                  className="btn-luxury flex-1 flex items-center justify-center gap-3">
-                  <ShoppingBag size={18} />
-                  أضف للسلة
-                </button>
-                <div className="flex-shrink-0">
-                  <WishlistButton productId={product.id} productName={product.nameAr} variant="pill" />
-                </div>
               </div>
 
               {/* Description */}
               {product.descriptionAr && (
-                <div className="mt-8 pt-8 border-t border-cream-200">
-                  <h3 className="text-xs tracking-widest uppercase text-dark-700 mb-3">تفاصيل المنتج</h3>
-                  <p className="text-sm text-beige-600 leading-relaxed">{product.descriptionAr}</p>
+                <p className="
+                  text-sm
+                  text-beige-600
+                  leading-relaxed
+                  mt-5
+                ">
+                  {product.descriptionAr}
+                </p>
+              )}
+
+              <div className="
+                border-t
+                border-cream-200
+                my-6
+              " />
+
+              {/* Colors */}
+              {product.colors?.length > 0 && (
+                <div className="mb-6">
+                  <p className="
+                    text-sm
+                    font-medium
+                    text-dark-800
+                    mb-3
+                  ">
+                    اللون:{' '}
+                    <span className="
+                      text-beige-600
+                      font-normal
+                    ">
+                      {selectedColor}
+                    </span>
+                  </p>
+
+                  <div className="
+                    flex
+                    gap-2
+                    flex-wrap
+                  ">
+                    {product.colors.map(
+                      (c: string) => (
+                        <button
+                          key={c}
+                          onClick={() =>
+                            setSelectedColor(c)
+                          }
+                          className={`
+                            px-4
+                            py-2
+                            text-sm
+                            border
+                            transition-colors
+                            ${
+                              selectedColor === c
+                                ? 'border-dark-900 bg-dark-900 text-white'
+                                : 'border-cream-300 text-dark-700 hover:border-dark-900'
+                            }
+                          `}
+                        >
+                          {c}
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Sizes */}
+              {product.sizes?.length > 0 && (
+                <div className="mb-5">
+                  <p className="
+                    text-sm
+                    font-medium
+                    text-dark-800
+                    mb-3
+                  ">
+                    المقاس:{' '}
+                    <span className="font-bold">
+                      {selectedSize}
+                    </span>
+                  </p>
+
+                  <div className="
+                    flex
+                    gap-2
+                    flex-wrap
+                  ">
+                    {product.sizes.map(
+                      (s: string) => (
+                        <button
+                          key={s}
+                          onClick={() =>
+                            setSelectedSize(s)
+                          }
+                          className={`
+                            min-w-[56px]
+                            h-12
+                            px-4
+                            text-sm
+                            font-medium
+                            border
+                            transition-colors
+                            ${
+                              selectedSize === s
+                                ? 'bg-dark-900 border-dark-900 text-white'
+                                : 'border-cream-300 text-dark-800 hover:border-dark-900'
+                            }
+                          `}
+                        >
+                          {s}
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Size Notice */}
+              {product.sizes?.length > 0 && (
+                <div className="
+                  flex
+                  items-start
+                  gap-3
+                  border
+                  border-cream-200
+                  bg-cream-50
+                  rounded-md
+                  p-4
+                  mb-6
+                ">
+                  <Info
+                    size={16}
+                    className="
+                      text-beige-500
+                      mt-0.5
+                      flex-shrink-0
+                    "
+                  />
+
+                  <p className="
+                    text-xs
+                    text-beige-600
+                    leading-relaxed
+                  ">
+                    تنويه هام: يرجى مراجعة المقاس
+                    بدقة قبل تأكيد الطلب لضمان
+                    اختيار المقاس الأنسب لك.
+                  </p>
                 </div>
               )}
 
               {/* Stock */}
-              <p className={`text-xs mt-4 tracking-wide ${product.stock > 0 ? 'text-green-600' : 'text-red-500'}`}>
-                {product.stock > 0 ? `✓ متوفر (${product.stock} قطعة)` : '✗ نفد المخزون'}
-              </p>
+              {outOfStock ? (
+                <p className="
+                  text-sm
+                  text-red-600
+                  font-medium
+                  mb-4
+                ">
+                  نفد المخزون حالياً
+                </p>
+              ) : product.stock > 0 &&
+                product.stock <= 5 ? (
+                <p className="
+                  text-xs
+                  text-red-500
+                  mb-4
+                ">
+                  متبقي {product.stock} قطع فقط
+                </p>
+              ) : null}
+
+              {/* Buttons */}
+              <div className="
+                flex
+                gap-3
+                flex-col
+                sm:flex-row
+              ">
+                <button
+                  onClick={handleAddToCart}
+                  disabled={outOfStock || adding}
+                  className="
+                    flex-1
+                    bg-dark-900
+                    text-white
+                    h-14
+                    flex
+                    items-center
+                    justify-center
+                    gap-2
+                    text-sm
+                    font-bold
+                    hover:bg-dark-800
+                    transition-colors
+                    disabled:opacity-50
+                    disabled:cursor-not-allowed
+                  "
+                >
+                  <ShoppingBag size={18} />
+
+                  {adding
+                    ? 'جاري الإضافة...'
+                    : 'أضف للسلة'}
+                </button>
+
+                <button
+                  onClick={handleWhatsApp}
+                  className="
+                    flex-1
+                    border-2
+                    border-dark-900
+                    text-dark-900
+                    h-14
+                    flex
+                    items-center
+                    justify-center
+                    gap-2
+                    text-sm
+                    font-bold
+                    hover:bg-dark-900
+                    hover:text-white
+                    transition-colors
+                  "
+                >
+                  <MessageCircle size={18} />
+
+                  اطلب عبر الواتساب
+                </button>
+              </div>
+
+              {/* Features */}
+              <ul className="
+                mt-8
+                space-y-2.5
+                text-sm
+                text-beige-600
+              ">
+                {[
+                  'خامات عالية الجودة',
+                  'يتوفر شحن سريع',
+                  'استرجاع مجاني خلال 14 يوماً',
+                ].map((t) => (
+                  <li
+                    key={t}
+                    className="
+                      flex
+                      items-center
+                      gap-2
+                    "
+                  >
+                    <Check
+                      size={14}
+                      className="
+                        text-gold-500
+                        flex-shrink-0
+                      "
+                    />
+
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
 
-        {/* Reviews section */}
-        <div className="max-w-6xl mx-auto px-6 mt-16">
-          <ProductReviews productId={product.id} />
+          {/* ───────────────────────────────────── */}
+          {/* Reviews */}
+          {/* ───────────────────────────────────── */}
+
+          <div className="mt-20">
+            <ProductReviews
+              productId={product.id}
+            />
+          </div>
         </div>
       </main>
     </>

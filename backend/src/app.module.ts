@@ -19,6 +19,7 @@ import { WishlistModule } from './modules/wishlist/wishlist.module';
 import { AbandonedCartModule } from './modules/abandoned-cart/abandoned-cart.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { getDatabaseConfig } from './config/database.config';
+import { SuppliersModule } from './modules/suppliers-backend/suppliers.module';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { getDatabaseConfig } from './config/database.config';
     WishlistModule,
     AnalyticsModule,
     AbandonedCartModule,
+    SuppliersModule,
   ],
   providers: [
     {

@@ -114,3 +114,15 @@ export const analyticsApi = {
   getRevenueChart: (days = 30)     => api.get(`/analytics/revenue-chart?days=${days}`),
   getTopProducts:  (limit = 8)     => api.get(`/analytics/top-products?limit=${limit}`),
 };
+export const suppliersApi = {
+  getStats: () => api.get('/suppliers/stats'),
+  getAll: () => api.get('/suppliers'),
+  getOne: (id: string) => api.get(`/suppliers/${id}`),
+  create: (data: any) => api.post('/suppliers', data),
+  update: (id: string, data: any) => api.put(`/suppliers/${id}`, data),
+  remove: (id: string) => api.delete(`/suppliers/${id}`),
+
+  createOrder: (supplierId: string, data: any) => api.post(`/suppliers/${supplierId}/orders`, data),
+  updateOrder: (orderId: string, data: any) => api.put(`/suppliers/orders/${orderId}`, data),
+  removeOrder: (orderId: string) => api.delete(`/suppliers/orders/${orderId}`),
+};

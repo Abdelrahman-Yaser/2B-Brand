@@ -18,7 +18,7 @@ export default function CartSidebar() {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-cream-200">
           <div>
-            <h2 className="font-display text-xl text-dark-800">fffالسلة tt</h2>
+            <h2 className="font-display text-xl text-dark-800">السلة</h2>
             <p className="text-xs text-beige-600 tracking-widest mt-0.5">{items.length} منتج</p>
           </div>
           <button onClick={closeCart} className="text-dark-600 hover:text-dark-800 transition-colors">
@@ -39,8 +39,8 @@ export default function CartSidebar() {
             </div>
           ) : (
             items.map((item) => (
-              <div key={item.id} className="flex gap-3 bg-cream-100 rounded p-3">
-                <div className="w-16 h-16 bg-cream-200 rounded flex-shrink-0 overflow-hidden">
+              <div key={item.id} className="flex gap-3 bg-white rounded p-3">
+                <div className="w-16 h-16 bg-black text-white rounded flex-shrink-0 overflow-hidden">
                   {item.productImage && (
                     <img src={item.productImage} alt={item.productNameAr}
                       className="w-full h-full object-cover" />
@@ -86,11 +86,11 @@ export default function CartSidebar() {
               </p>
             )}
             <Link href="/checkout" onClick={closeCart}
-              className="btn-luxury w-full text-center block">
+              className=" bg-black text-white w-full text-center block py-2 rounded-md hover:bg-gray-800 transition-colors">
               إتمام الشراء
             </Link>
             <button onClick={closeCart}
-              className="btn-outline w-full text-center text-xs">
+              className="bg-black text-white w-full text-center text-xs">
               متابعة التسوق
             </button>
           </div>

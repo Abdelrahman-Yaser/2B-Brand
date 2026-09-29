@@ -78,7 +78,7 @@ export default function AdminReviewsTab() {
               key={r.id}
               className={`border p-5 transition-colors ${
                 r.isApproved
-                  ? 'bg-cream-100 border-cream-200'
+                  ? 'bg-white border-cream-200'
                   : 'bg-amber-50/40 border-amber-200'
               }`}
             >

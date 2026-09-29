@@ -18,7 +18,7 @@ export default function PaymentFailedPage() {
         <h1 className="font-display text-3xl text-dark-800 mb-3">فشلت عملية الدفع</h1>
         <p className="text-beige-500 text-sm mb-6">حدث خطأ أثناء الدفع. الطلب اتحفظ وتقدر تحاول تاني.</p>
 
-        <div className="bg-cream-100 border border-cream-200 p-4 mb-6">
+        <div className="bg-white border border-cream-200 p-4 mb-6">
           <p className="text-xs text-beige-500">الأسباب الشائعة:</p>
           <ul className="text-sm text-dark-700 mt-2 space-y-1 text-right">
             <li>• رصيد غير كافي في البطاقة</li>
@@ -36,7 +36,7 @@ export default function PaymentFailedPage() {
               حاول تاني
             </Link>
           )}
-          <Link href="/account" className="btn-outline flex-1 text-xs">طلباتي</Link>
+          <Link href="/account" className="bg-black text-white flex-1 text-xs">طلباتي</Link>
         </div>
       </div>
     </main>
