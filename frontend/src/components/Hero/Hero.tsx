@@ -5,8 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 // استيراد الصور (بالنسبة للفيديوهات سنضع مسارها كنص من مجلد public)
-import mobileImage1 from '../../assets/hero/mobileimage.jpeg';
-import desktopImage1 from '../../assets/hero/disktopimage.jpeg';
+import mobileImage1 from '../../assets/hero/mobileImage.jpeg';
+import desktopImage1 from '../../assets/hero/disktopImage.jpeg';
 
 const slides = [
   {
