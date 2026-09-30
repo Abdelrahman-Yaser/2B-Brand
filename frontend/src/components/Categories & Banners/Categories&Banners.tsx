@@ -29,29 +29,32 @@ export default function CategoriesBanners() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-center">
         
         {/* Left Side: Categories (6 columns on mobile) */}
-        <div className="xl:col-span-7 grid grid-cols-6 sm:flex sm:flex-wrap justify-between items-start gap-1 sm:gap-4 px-1 sm:px-2 order-1 xl:order-1 w-full">
-          {categories.map((cat) => (
-            <Link
-              href={`/category/${cat.name.toLowerCase()}`}
-              key={cat.name}
-              className="group flex flex-col items-center gap-1 sm:gap-2 transition-transform hover:-translate-y-1"
-            >
-              <div className="w-[50px] h-[50px] sm:w-[90px] sm:h-[90px] rounded-full bg-[#F4EFEA]/60 group-hover:bg-[#EBEBEB] flex items-center justify-center transition-colors mx-auto">
-                <Image
-                  src={cat.icon}
-                  alt={cat.name}
-                  width={50} 
-                  height={50}
-                  className="object-contain w-7 h-7 sm:w-12 sm:h-12"
-                />
-              </div>
-              
-              <span className="text-[9px] sm:text-sm font-semibold text-black tracking-tight text-center">
-                {cat.name}
-              </span>
-            </Link>
-          ))}
+<div className="xl:col-span-7 grid grid-cols-6 sm:flex sm:flex-wrap justify-between items-start gap-1 sm:gap-4 px-1 sm:px-2 order-1 xl:order-1 w-full">
+  {categories.map((cat) => (
+    <Link
+      href={`/category/${cat.name.toLowerCase()}`}
+      key={cat.name}
+      className="group flex flex-col items-center gap-1 sm:gap-2 transition-transform hover:-translate-y-1"
+    >
+      {/* Square image container */}
+      <div className="w-[50px] h-[50px] sm:w-[90px] sm:h-[90px] aspect-square rounded-full bg-[#F4EFEA]/60 group-hover:bg-[#EBEBEB] flex items-center justify-center transition-colors mx-auto overflow-hidden">
+        <div className="w-[75%] h-[75%] aspect-square flex items-center justify-center">
+          <Image
+            src={cat.icon}
+            alt={cat.name}
+            width={100}
+            height={100}
+            className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 rounded-full"
+          />
         </div>
+      </div>
+
+      <span className="text-[9px] sm:text-sm font-semibold text-black tracking-tight text-center">
+        {cat.name}
+      </span>
+    </Link>
+  ))}
+</div>
 
         {/* Right Side: Feature Banner Cards */}
         <div className="xl:col-span-5 hidden sm:grid grid-cols-2 gap-4 order-2 xl:order-2">

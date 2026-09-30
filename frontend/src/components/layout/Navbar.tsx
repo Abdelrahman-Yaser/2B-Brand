@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -111,48 +110,65 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-white backdrop-blur-sm shadow-sm border-b border-cream-200'
+          ? 'bg-white backdrop-blur-sm shadow-sm border-b border-white-200'
           : 'bg-transparent'
       }`}
     >
       {/* =====================================================
           TOP BAR
       ====================================================== */}
-      <div className="bg-dark-900 text-cream-200 text-center py-2 text-xs tracking-widest">
-        توصيل مجاني على الطلبات فوق ٥٠٠ جنيه ✦ Free Shipping Over EGP 500
+      <div className="bg-dark-900 text-white text-center py-1 text-xs tracking-widest">
+        توصيل مجاني على الطلبات فوق ٢٠٠٠ جنيه ✦ Free Shipping Over EGP 2000
       </div>
 
       {/* =====================================================
           MAIN NAVBAR
       ====================================================== */}
-      <div className="max-w-7xl mx-auto px-2 py-4 ">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 py-4">
+        <div className="relative flex items-center justify-between">
 
-          {/* =================================================
-              LOGO
-          ================================================= */}
+          {/* ========== MOBILE LEFT: Menu + Search ========== */}
+          <div className="flex md:hidden items-center gap-4">
+            <button
+              type="button"
+              className="text-dark-700"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+
+            <Link
+              href="/search"
+              className="text-dark-700"
+              aria-label="Search"
+              onClick={closeMobileMenu}
+            >
+              <Search size={22} />
+            </Link>
+          </div>
+
+          {/* ========== LOGO (centered on mobile) ========== */}
           <Link
             href="/"
-            className="text-right"
             onClick={closeMobileMenu}
+            className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 text-center md:text-right"
           >
-            <span className="font-display text-3xl font-bold tracking-[0.3em] text-dark-800">
+            <span className="font-display text-3xl  tracking-[0.1em] text-gold-500">
               2B
             </span>
 
-            <div className="text-[9px] tracking-[0.5em] text-beige-600 uppercase mt-0.5">
+            {/* Desktop only */}
+            <div className="hidden md:block text-[9px] tracking-[0.5em] text-beige-600 uppercase mt-0.5">
               Fashion Store
             </div>
           </Link>
 
-          {/* =================================================
-              DESKTOP NAVIGATION
-          ================================================= */}
+          {/* ========== DESKTOP NAVIGATION (unchanged) ========== */}
           <div className="hidden md:flex items-center gap-8">
 
-            {/* ===============================
-                CATEGORY LINKS
-            ================================ */}
+            {/* CATEGORY LINKS */}
             <div className="flex items-center gap-6">
               {navLinks.map((link) => (
                 <Link
@@ -165,10 +181,8 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* ===============================
-                ICONS + ADMIN LINKS
-            ================================ */}
-            <div className="flex items-center gap-4 border-r border-cream-300 pr-6">
+            {/* ICONS + ADMIN LINKS */}
+            <div className="flex items-center gap-4 border-r border-white-300 pr-6">
 
               {/* Search */}
               <Link
@@ -194,36 +208,28 @@ export default function Navbar() {
                 )}
               </Link>
 
-              {/* ==========================================
-                  ADMIN LINKS
-              =========================================== */}
+              {/* ADMIN LINKS */}
               {isAdmin && (
                 <div className="flex items-center gap-2">
-
-                  {/* Admin Dashboard */}
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase bg-dark-800 text-gold-400 px-2.5 py-1.5 hover:bg-gold-600 hover:text-cream-100 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase bg-dark-800 text-gold-400 px-2.5 py-1.5 hover:bg-white hover:text-white-100 transition-colors"
                   >
                     <Settings size={12} />
                     <span>ADMIN</span>
                   </Link>
 
-                  {/* Suppliers */}
                   <Link
                     href="/suppliers"
-                    className="inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase bg-dark-800 text-gold-400 px-2.5 py-1.5 hover:bg-gold-600 hover:text-cream-100 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase bg-dark-800 text-gold-400 px-2.5 py-1.5 hover:bg-white hover:text-white-100 transition-colors"
                   >
                     <Building2 size={12} />
                     <span>SUPPLIERS</span>
                   </Link>
-
                 </div>
               )}
 
-              {/* ==========================================
-                  ACCOUNT
-              =========================================== */}
+              {/* ACCOUNT */}
               <Link
                 href={user ? '/account' : '/auth/login'}
                 className="text-dark-700 hover:text-gold-500 transition-colors"
@@ -232,9 +238,7 @@ export default function Navbar() {
                 <User size={18} />
               </Link>
 
-              {/* ==========================================
-                  CART
-              =========================================== */}
+              {/* CART */}
               <button
                 type="button"
                 onClick={openCart}
@@ -244,31 +248,40 @@ export default function Navbar() {
                 <ShoppingBag size={18} />
 
                 {totalItems() > 0 && (
-                  <span className="absolute -top-2 -left-2 bg-gold-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                  <span className="absolute -top-2 -left-2 bg-white text-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
                     {totalItems()}
                   </span>
                 )}
               </button>
-
             </div>
           </div>
 
-          {/* =================================================
-              MOBILE MENU BUTTON
-          ================================================= */}
-          <button
-            type="button"
-            className="md:hidden text-dark-700"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? (
-              <X size={24} />
-            ) : (
-              <Menu size={24} />
-            )}
-          </button>
+          {/* ========== MOBILE RIGHT: Account + Cart ========== */}
+          <div className="flex md:hidden items-center gap-4">
+            <Link
+              href={user ? '/account' : '/auth/login'}
+              className="text-dark-700"
+              aria-label={user ? 'Account' : 'Login'}
+              onClick={closeMobileMenu}
+            >
+              <User size={22} />
+            </Link>
+
+            <button
+              type="button"
+              onClick={handleMobileCart}
+              className="relative text-dark-700"
+              aria-label="Shopping cart"
+            >
+              <ShoppingBag size={22} />
+
+              {totalItems() > 0 && (
+                <span className="absolute -top-2 -right-2 bg-white text-black text-[10px] min-w-4 h-4 px-1 rounded-full flex items-center justify-center font-bold">
+                  {totalItems()}
+                </span>
+              )}
+            </button>
+          </div>
 
         </div>
       </div>
@@ -277,17 +290,15 @@ export default function Navbar() {
           MOBILE MENU
       ====================================================== */}
       {mobileOpen && (
-        <div className="md:hidden bg-cream-50 border-t border-cream-200 px-6 py-4">
+        <div className="md:hidden bg-white border-t border-white-200 px-6 py-4">
 
-          {/* ===============================
-              CATEGORY LINKS
-          ================================ */}
+          {/* CATEGORY LINKS */}
           <div className="space-y-3">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block text-dark-700 text-sm tracking-widest uppercase py-2 border-b border-cream-100"
+                className="block text-dark-700 text-sm tracking-widest uppercase py-2 border-b border-white-100"
                 onClick={closeMobileMenu}
               >
                 {link.labelAr} / {link.labelEn}
@@ -295,24 +306,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* ===============================
-              MOBILE ACTIONS
-          ================================ */}
+          {/* MOBILE ACTIONS (Wishlist + Admin only) */}
           <div className="flex gap-4 pt-4 flex-wrap">
-
-            {/* Cart */}
-            <button
-              type="button"
-              onClick={handleMobileCart}
-              className="flex items-center gap-2 text-sm text-dark-700"
-            >
-              <ShoppingBag size={16} />
-
-              <span>
-                السلة
-                {totalItems() > 0 && ` (${totalItems()})`}
-              </span>
-            </button>
 
             {/* Wishlist */}
             <Link
@@ -328,66 +323,28 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Search */}
-            <Link
-              href="/search"
-              onClick={closeMobileMenu}
-              className="flex items-center gap-2 text-sm text-dark-700"
-            >
-              <Search size={16} />
-
-              <span>بحث</span>
-            </Link>
-
-            {/* ==========================================
-                ADMIN + SUPPLIERS
-            =========================================== */}
+            {/* ADMIN + SUPPLIERS */}
             {isAdmin && (
-              <div className="w-full flex flex-col gap-2 pt-2 border-t border-cream-200">
-
-                {/* Admin */}
+              <div className="w-full flex flex-col gap-2 pt-2 border-t border-white-200">
                 <Link
                   href="/admin"
                   onClick={closeMobileMenu}
                   className="flex items-center gap-2 text-sm font-bold text-gold-600 py-2"
                 >
                   <Settings size={16} />
-
-                  <span>
-                    لوحة التحكم
-                  </span>
+                  <span>لوحة التحكم</span>
                 </Link>
 
-                {/* Suppliers */}
                 <Link
                   href="/suppliers"
                   onClick={closeMobileMenu}
                   className="flex items-center gap-2 text-sm font-bold text-gold-600 py-2"
                 >
                   <Building2 size={16} />
-
-                  <span>
-                    Suppliers
-                  </span>
+                  <span>Suppliers</span>
                 </Link>
-
               </div>
             )}
-
-            {/* ==========================================
-                ACCOUNT / LOGIN
-            =========================================== */}
-            <Link
-              href={user ? '/account' : '/auth/login'}
-              onClick={closeMobileMenu}
-              className="flex items-center gap-2 text-sm text-dark-700"
-            >
-              <User size={16} />
-
-              <span>
-                {user ? user.name : 'تسجيل دخول'}
-              </span>
-            </Link>
 
           </div>
         </div>

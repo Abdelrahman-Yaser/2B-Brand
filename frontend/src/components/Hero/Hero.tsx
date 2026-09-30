@@ -4,22 +4,40 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-// استيراد الصور (بالنسبة للفيديوهات سنضع مسارها كنص من مجلد public)
-import mobileImage1 from '../../assets/hero/mobileImage.jpeg';
-import desktopImage1 from '../../assets/hero/disktopImage.jpeg';
+// import images for mobile
+import M_img1 from '../../assets/hero/mobile/hoodie.svg';
+import M_img2 from '../../assets/hero/mobile/weater.svg';
+import M_img3 from '../../assets/hero/mobile/half_zip_sweatshirt.svg';
+import M_img4 from '../../assets/hero/mobile/black_pants.svg';
+
+// import images for desktop
+import d_t1 from '../../assets/hero/disktop/hero2.jpeg';
+import d_t2 from '../../assets/hero/disktop/black_pants.svg';
 
 const slides = [
   {
     id: 1,
-    type: 'video', // حددنا النوع فيديو
-    mobileMedia: '/videos/mobile-video.mp4', // مسار الفيديو للموبايل (داخل مجلد public)
-    desktopMedia: '/videos/desktop-video.mp4', // مسار الفيديو للديسكتوب
+    type: 'image', // حددنا النوع صورة
+    mobileMedia: M_img1,
+    desktopMedia: d_t1,
   },
   {
     id: 2,
     type: 'image', // حددنا النوع صورة
-    mobileMedia: mobileImage1,
-    desktopMedia: desktopImage1,
+    mobileMedia: M_img2,
+    desktopMedia: d_t2,
+  },
+  {
+    id: 3,
+    type: 'image', // حددنا النوع صورة
+    mobileMedia: M_img3,
+    desktopMedia: d_t2,
+  },
+  {
+    id: 4,
+    type: 'image', // حددنا النوع صورة
+    mobileMedia: M_img4,
+    desktopMedia: d_t2,
   },
 ];
 
@@ -41,7 +59,7 @@ export default function HeroSection() {
   const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
 
   return (
-    <section className="w-full bg-black py-8 md:py-12 mt-28">
+    <section className="w-full  md:py-12 mt-28">
       <div className="w-full">
         <div className="flex flex-col items-center gap-8 w-full">
           
