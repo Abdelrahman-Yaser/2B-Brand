@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router'; // 💡 استدعاء useRouter
 import {
   ShoppingBag,
   User,
@@ -22,11 +23,11 @@ const navLinks = [
     href: '/products?type=hoodie',
     labelAr: 'هودي',
     labelEn: 'Hoodies',
-  },
+  },  
   {
-    href: '/products?type=Accessories',
-    labelAr: 'اكسسوارات',
-    labelEn: 'Accessories',
+    href: '/products?type=pants',
+    labelAr: 'بناطيل',
+    labelEn: 'Pants',
   },
   {
     href: '/products?type=jackets',
@@ -39,9 +40,9 @@ const navLinks = [
     labelEn: 'Socks',
   },
   {
-    href: '/products?type=pants',
-    labelAr: 'بناطيل',
-    labelEn: 'Pants',
+    href: '/products?type=Accessories',
+    labelAr: 'اكسسوارات',
+    labelEn: 'Accessories',
   },
 ];
 
@@ -49,6 +50,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const router = useRouter(); // 💡 تعريف الـ router
   const { totalItems, openCart } = useCartStore();
 
   const {
@@ -57,53 +59,36 @@ export default function Navbar() {
   } = useWishlistStore();
 
   const { user } = useAuthStore();
-
-  /*
-   * Check if current user is admin.
-   *
-   * IMPORTANT:
-   * This is only for controlling what appears in the UI.
-   * Real authorization must still happen on the backend.
-   */
   const isAdmin = user?.role === 'admin';
 
-  /*
-   * Fetch wishlist when user logs in.
-   */
   useEffect(() => {
     if (user) {
       fetchWishlist();
     }
   }, [user, fetchWishlist]);
 
-  /*
-   * Navbar scroll effect.
-   */
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', onScroll);
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  /*
-   * Close mobile menu.
-   */
   const closeMobileMenu = () => {
     setMobileOpen(false);
   };
 
-  /*
-   * Open cart and close mobile menu.
-   */
   const handleMobileCart = () => {
     openCart();
     closeMobileMenu();
+  };
+
+  // 💡 دالة تغيير اللغة
+  const toggleLanguage = () => {
+    const nextLocale = router.locale === 'ar' ? 'en' : 'ar';
+    router.push(router.pathname, router.asPath, { locale: nextLocale });
   };
 
   return (
@@ -111,7 +96,7 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? 'bg-white backdrop-blur-sm shadow-sm border-b border-white-200'
-          : 'bg-transparent'
+          : 'bg-white/70 backdrop-blur-sm border-b border-white-100'
       }`}
     >
       {/* =====================================================
@@ -127,7 +112,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="relative flex items-center justify-between">
 
-          {/* ========== MOBILE LEFT: Menu + Search ========== */}
+          {/* ========== MOBILE LEFT: Menu + Search + Lang ========== */}
           <div className="flex md:hidden items-center gap-4">
             <button
               type="button"
@@ -147,15 +132,23 @@ export default function Navbar() {
             >
               <Search size={22} />
             </Link>
+
+            {/* 💡 زرار اللغة في الموبايل */}
+            <button
+              onClick={toggleLanguage}
+              className="text-[11px] font-bold text-dark-700 border border-gray-300 px-2 py-1 rounded hover:bg-gray-50 transition-colors"
+            >
+              {router.locale === 'ar' ? 'EN' : 'ع'}
+            </button>
           </div>
 
-          {/* ========== LOGO (centered on mobile) ========== */}
+          {/* ========== LOGO ========== */}
           <Link
             href="/"
             onClick={closeMobileMenu}
             className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 text-center md:text-right"
           >
-            <span className="font-display text-3xl  tracking-[0.1em] text-gold-500">
+            <span className="font-display text-3xl tracking-[0.1em] text-gold-500">
               2B
             </span>
 
@@ -165,7 +158,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* ========== DESKTOP NAVIGATION (unchanged) ========== */}
+          {/* ========== DESKTOP NAVIGATION ========== */}
           <div className="hidden md:flex items-center gap-8">
 
             {/* CATEGORY LINKS */}
@@ -176,13 +169,22 @@ export default function Navbar() {
                   href={link.href}
                   className="text-dark-700 hover:text-gold-500 text-sm tracking-widest uppercase transition-colors font-medium"
                 >
-                  {link.labelAr}
+                  {/* 💡 عرض الاسم بناءً على اللغة */}
+                  {router.locale === 'ar' ? link.labelAr : link.labelEn}
                 </Link>
               ))}
             </div>
 
             {/* ICONS + ADMIN LINKS */}
             <div className="flex items-center gap-4 border-r border-white-300 pr-6">
+
+              {/* 💡 زرار اللغة في الديسكتوب */}
+              <button
+                onClick={toggleLanguage}
+                className="text-xs font-bold text-dark-700 border border-gray-300 px-2.5 py-1 rounded hover:text-gold-500 hover:border-gold-500 transition-colors"
+              >
+                {router.locale === 'ar' ? 'EN' : ''}
+              </button>
 
               {/* Search */}
               <Link
@@ -213,7 +215,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-2">
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase bg-dark-800 text-gold-400 px-2.5 py-1.5 hover:bg-white hover:text-white-100 transition-colors"
+                     className="px-5 py-2 bg-dark-900 text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg hover:bg-black hover:-translate-y-0.5 active:scale-95 active:shadow-sm transition-all duration-200 ease-out flex items-center justify-center gap-2"
                   >
                     <Settings size={12} />
                     <span>ADMIN</span>
@@ -221,7 +223,7 @@ export default function Navbar() {
 
                   <Link
                     href="/suppliers"
-                    className="inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase bg-dark-800 text-gold-400 px-2.5 py-1.5 hover:bg-white hover:text-white-100 transition-colors"
+                     className="px-5 py-2 bg-dark-900 text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg hover:bg-black hover:-translate-y-0.5 active:scale-95 active:shadow-sm transition-all duration-200 ease-out flex items-center justify-center gap-2"
                   >
                     <Building2 size={12} />
                     <span>SUPPLIERS</span>
@@ -301,12 +303,13 @@ export default function Navbar() {
                 className="block text-dark-700 text-sm tracking-widest uppercase py-2 border-b border-white-100"
                 onClick={closeMobileMenu}
               >
-                {link.labelAr} / {link.labelEn}
+                {/* 💡 عرض الاسم بناءً على اللغة في قائمة الموبايل */}
+                {router.locale === 'ar' ? link.labelAr : link.labelEn}
               </Link>
             ))}
           </div>
 
-          {/* MOBILE ACTIONS (Wishlist + Admin only) */}
+          {/* MOBILE ACTIONS */}
           <div className="flex gap-4 pt-4 flex-wrap">
 
             {/* Wishlist */}
@@ -316,9 +319,8 @@ export default function Navbar() {
               className="flex items-center gap-2 text-sm text-dark-700"
             >
               <Heart size={16} />
-
               <span>
-                المفضلة
+                {router.locale === 'ar' ? 'المفضلة' : 'Wishlist'}
                 {wishlistCount > 0 && ` (${wishlistCount})`}
               </span>
             </Link>
@@ -332,13 +334,13 @@ export default function Navbar() {
                   className="flex items-center gap-2 text-sm font-bold text-gold-600 py-2"
                 >
                   <Settings size={16} />
-                  <span>لوحة التحكم</span>
+                  <span>{router.locale === 'ar' ? 'لوحة التحكم' : 'Dashboard'}</span>
                 </Link>
 
                 <Link
                   href="/suppliers"
                   onClick={closeMobileMenu}
-                  className="flex items-center gap-2 text-sm font-bold text-gold-600 py-2"
+                  className="px-8 py-3 bg-dark-900 text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg hover:bg-black hover:-translate-y-0.5 active:scale-95 active:shadow-sm transition-all duration-200 ease-out flex items-center justify-center gap-2"
                 >
                   <Building2 size={16} />
                   <span>Suppliers</span>

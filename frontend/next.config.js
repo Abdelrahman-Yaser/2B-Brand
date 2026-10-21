@@ -1,5 +1,9 @@
+const { i18n } = require('./next-i18next.config'); // 💡 استدعاء إعدادات الترجمة
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  i18n, // 💡 إضافة الترجمة للكونفيج
+
   reactStrictMode: true,
 
   // 💡 التعديل السحري: تخطي أخطاء الـ compiler والـ linter على Vercel

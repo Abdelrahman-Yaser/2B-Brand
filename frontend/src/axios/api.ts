@@ -126,3 +126,9 @@ export const suppliersApi = {
   updateOrder: (orderId: string, data: any) => api.put(`/suppliers/orders/${orderId}`, data),
   removeOrder: (orderId: string) => api.delete(`/suppliers/orders/${orderId}`),
 };
+export const inventory = {
+  getAll: () => api.get('/inventory'),
+  create: (data: any) => api.post('/sell', data),
+  update: (id: string, data: any) => api.put(`/item/${id}`, data),
+  remove: (id: string) => api.delete(`/item/${id}`),
+};

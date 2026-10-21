@@ -42,7 +42,7 @@ export default function CheckoutPage() {
     <main className="min-h-screen bg-[#f9f8f6] pt-28 flex items-center justify-center">
       <div className="text-center">
         <p className="text-stone-600 mb-4">يجب تسجيل الدخول لإتمام الطلب</p>
-        <Link href="/auth/login" className="bg-black text-white px-6 py-3 rounded-md hover:bg-stone-800 transition">تسجيل الدخول</Link>
+        <Link href="/auth/login" className="bg-white text-black px-6 py-3 rounded-md hover:bg-stone-800 transition">تسجيل الدخول</Link>
       </div>
     </main>
   );

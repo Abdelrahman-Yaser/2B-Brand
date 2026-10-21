@@ -27,7 +27,7 @@ export default function AdminProductsTable({ products, loading, onEdit, onDelete
             <tr key={i} className="border-b border-cream-100">
               <td colSpan={7} className="py-4"><div className="h-4 bg-white animate-pulse rounded" /></td>
             </tr>
-          )) : products?.map((p) => (
+          )) : products.map((p) => (
             <tr key={p.id} className="border-b border-cream-100 hover:bg-white transition-colors">
               <td className="py-4 pr-4">
                 <div className="flex items-center gap-3">

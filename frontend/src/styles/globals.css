@@ -46,7 +46,7 @@ body {
   transform: translateY(-1px);
 }
 
-.bg-black text-white {
+.min-h-screen bg text-white {
   @apply border border-gold-500 text-gold-500 px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
 }
 .bg-black text-white:hover {

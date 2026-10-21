@@ -4,6 +4,7 @@ import { ProductsService, CreateProductDto, ProductsFilterDto } from './products
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../../common/guards/admin.guard';
 import { ProductType, ProductGender } from './entity/product.entity';
+import { UpdateProductDto } from './dto/Update_product.dto';
 
 @ApiTags('Products')
 @Controller('products')
@@ -47,7 +48,7 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard, AdminGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update product (Admin only)' })
-  update(@Param('id') id: string, @Body() dto: Partial<CreateProductDto>) {
+  update(@Param('id') id: string, @Body() dto: UpdateProductDto) {
     return this.productsService.update(id, dto);
   }
 

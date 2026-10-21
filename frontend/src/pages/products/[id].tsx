@@ -5,11 +5,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
-  Info,
-  MessageCircle,
+  Info,  
   ShoppingBag,
 } from 'lucide-react';
-
+import WhatsAppButton from '../../components/button/WhatsApp_button';
 import SeoHead from '../../components/seo/SeoHead';
 import StarRating from '../../components/ui/StarRating';
 import WishlistButton from '../../components/ui/WishlistButton';
@@ -24,7 +23,7 @@ import api from '../../axios/api';
 import toast from 'react-hot-toast';
 
 // غيّر الرقم ده لرقم الواتساب بتاعك
-const WHATSAPP_NUMBER = '201027427662';
+const WHATSAPP_NUMBER = '201143497181';
 
 export default function ProductDetailPage() {
   const router = useRouter();
@@ -84,7 +83,7 @@ export default function ProductDetailPage() {
     return (
       <main className="min-h-screen bg-white pt-28 pb-16">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10">
-          <div className="aspect-[3/4] bg-black text-white animate-pulse rounded-xl" />
+          <div className="aspect-[3/4] bg-white text-white animate-pulse rounded-xl" />
 
           <div className="space-y-4">
             <div className="h-10 bg-black text-white animate-pulse w-3/4" />
@@ -309,20 +308,20 @@ export default function ProductDetailPage() {
         schemaJson={schemas}
       />
 
-      <main className="min-h-screen bg-white pt-28 pb-16">
+      <main className="min-h-screen bg-white pt-28 pb-16 mt-">
         <div className="max-w-7xl mx-auto px-6">
           
           {/* ───────────────────────────────────── */}
           {/* Product Main Section */}
           {/* ───────────────────────────────────── */}
 
-          <div className="flex flex-col md:flex-rowx-32 items-start w-full md:w-1/2 gap-10">
+     <div className="flex flex-col md:flex-row items-start w-full gap-10 lg:gap-16">
 
             {/* ─────────────────────────────── */}
             {/* Gallery */}
             {/* ─────────────────────────────── */}
 
-            <div className="flex flex-col md:flex-row gap-5 lg:ml-10">
+            <div className="w-full md:w-1/2 flex flex-col md:flex-row gap-5 lg:ml-10">
 
               {/* Main Image */}
               <div className="order-1 md:order-2 flex-1 min-w-0">
@@ -498,7 +497,7 @@ export default function ProductDetailPage() {
             {/* Product Details */}
             {/* ─────────────────────────────── */}
 
-            <div className="pt-2">
+           <div className="w-full md:w-1/2 pt-2">
 
               {/* Product Title */}
               <h1 className="
@@ -753,11 +752,11 @@ export default function ProductDetailPage() {
               ) : null}
 
               {/* Buttons */}
-              <div className="
+  <div className="
                 flex
+                flex-row
                 gap-3
-                flex-col
-                sm:flex-row
+                w-full
               ">
                 <button
                   onClick={handleAddToCart}
@@ -766,23 +765,26 @@ export default function ProductDetailPage() {
                     flex-1
                     bg-dark-900
                     text-white
-                    h-14
+                    h-12
+                    sm:h-14
                     flex
                     items-center
                     justify-center
                     gap-2
-                    text-sm
+                    text-xs
+                    sm:text-sm
                     font-bold
                     hover:bg-dark-800
                     transition-colors
                     disabled:opacity-50
                     disabled:cursor-not-allowed
+                    rounded-md
                   "
                 >
                   <ShoppingBag size={18} />
 
                   {adding
-                    ? 'جاري الإضافة...'
+                    ? 'جاري...'
                     : 'أضف للسلة'}
                 </button>
 
@@ -790,24 +792,26 @@ export default function ProductDetailPage() {
                   onClick={handleWhatsApp}
                   className="
                     flex-1
-                    border-2
-                    border-dark-900
-                    text-dark-900
-                    h-14
+                    bg-[#25D366] 
+                    hover:bg-[#1DA851]
+                    text-white
+                    h-12
+                    sm:h-14
                     flex
                     items-center
                     justify-center
                     gap-2
-                    text-sm
+                    text-xs
+                    sm:text-sm
                     font-bold
-                    hover:bg-dark-900
-                    hover:text-white
                     transition-colors
+                    rounded-md
+                    shadow-sm
                   "
                 >
-                  <MessageCircle size={18} />
+                  <WhatsAppButton />
 
-                  اطلب عبر الواتساب
+                  اطلب واتساب
                 </button>
               </div>
 
