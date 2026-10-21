@@ -11,7 +11,7 @@ import AdminReviewsTab from '../../components/admin/AdminReviewsTab';
 import AdminCouponsTab from '../../components/admin/AdminCouponsTab';
 import AdminProductsTable from '../admin/AdminProductsTable';
 import AdminProductForm from '../admin/AdminProductForm';
-
+import SuppliersPage from './SuppliersPage/suppliersPage'
 export default function AdminPage() {
   const { user } = useAuthStore();
   const router = useRouter();
@@ -58,7 +58,7 @@ export default function AdminPage() {
 
   return (
     <AdminGuard>
-      <main className="min-h-screen bg-black text-white pt-28 pb-16">
+      <main className="min-h-screen bg-white text-white pt-28 pb-16">
         <div className="max-w-6xl mx-auto px-6">
 
           {/* Header */}
@@ -76,8 +76,12 @@ export default function AdminPage() {
                   <Plus size={16} /> منتج جديد
                 </button>
               )}
+                  
+              <Link href="/admin/suppliersPage" className="bg-black rounded text-white text-xs flex items-center gap-2">
+                <Package size={14} /> الموردين
+              </Link>
             </div>
-          </div>
+            </div>  
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

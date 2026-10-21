@@ -134,14 +134,21 @@ export default function HeroSection() {
             )}
           </div>
 
-          <div className="flex flex-col sm:flex-row flex-wrap gap-4 w-full justify-center px-4">
-            <Link href="/products" className="bg-[#C8A97E] hover:bg-[#b09268] text-black font-bold py-3 sm:py-4 px-8 sm:px-12 rounded transition-colors text-sm tracking-wider text-center w-full sm:w-auto">
-              SHOP NOW
-            </Link>
-            <Link href="/collections" className="border-2 border-[#C8A97E] hover:bg-[#C8A97E] hover:text-black text-[#C8A97E] font-bold py-3 sm:py-4 px-8 sm:px-12 rounded transition-colors text-sm tracking-wider text-center w-full sm:w-auto">
-              BROWSE COLLECTION
-            </Link>
-          </div>
+<div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full justify-center px-4 rounded">
+  <Link
+    href="/products"
+    className="group relative overflow-hidden bg-[#111111] text-white font-semibold py-3.5 sm:py-4 px-9 sm:px-12 text-sm tracking-[0.12em] text-center w-full sm:w-auto transition-all duration-300 hover:bg-[#C8A97E] hover:text-black rounded"
+  >
+    <span className="relative z-10">SHOP NOW</span>
+  </Link>
+
+  <Link
+    href="/collections"
+    className="group bg-white border border-[#111111] text-[#111111] font-semibold py-3.5 sm:py-4 px-9 sm:px-12 text-sm tracking-[0.12em] text-center w-full sm:w-auto transition-all duration-300 hover:bg-[#111111] hover:text-white rounded"
+  >
+    BROWSE COLLECTION
+  </Link>
+</div>
           
         </div>
       </div>

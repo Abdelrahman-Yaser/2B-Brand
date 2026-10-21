@@ -20,6 +20,7 @@ import { AbandonedCartModule } from './modules/abandoned-cart/abandoned-cart.mod
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { getDatabaseConfig } from './config/database.config';
 import { SuppliersModule } from './modules/suppliers-backend/suppliers.module';
+import { InventoryModule } from './modules/inventory/suppliers.module';
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { SuppliersModule } from './modules/suppliers-backend/suppliers.module';
     AnalyticsModule,
     AbandonedCartModule,
     SuppliersModule,
+    InventoryModule
   ],
   providers: [
     {

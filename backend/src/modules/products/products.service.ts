@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, FindManyOptions } from 'typeorm';
+import { Repository } from 'typeorm';
 import { Product } from './entity/product.entity';
-import { CreateProductDto, ProductsFilterDto } from './products.dto';
-
-export { CreateProductDto, ProductsFilterDto } from './products.dto';
+import { CreateProductDto, ProductsFilterDto } from './dto/products.dto';
+import { UpdateProductDto } from './dto/Update_product.dto';
+export { CreateProductDto, ProductsFilterDto } from './dto/products.dto';
 
 @Injectable()
 export class ProductsService {
@@ -55,11 +55,23 @@ export class ProductsService {
     return this.productRepository.save(product);
   }
 
-  async update(id: string, dto: Partial<CreateProductDto>) {
-    await this.productRepository.update(id, dto);
-    return this.findOne(id);
-  }
+async update(id: string, updateDto: UpdateProductDto) {
+  // 1. استخراج الحقل المسبب للمشكلة وفصله عن باقي البيانات
+  const { imageUrlsInput, ...restData } = updateDto;
 
+  // 2. تجهيز البيانات بأسماء العواميد الصحيحة الموجودة في الـ Entity
+  const updatePayload = {
+    ...restData,
+    // استبدل 'images' باسم العمود الفعلي الموجود في Product Entity 
+    // إذا كان المورد يرسل الصور، قم بتحديثها
+    ...(imageUrlsInput && { images: imageUrlsInput }) 
+  };
+
+  // 3. إرسال البيانات المنظفة لـ TypeORM
+  await this.productRepository.update(id, updatePayload);
+
+  return this.productRepository.findOne({ where: { id } });
+}
   async delete(id: string) {
     await this.findOne(id);
     await this.productRepository.delete(id);

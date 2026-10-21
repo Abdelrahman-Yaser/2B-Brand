@@ -14,8 +14,6 @@ export enum ProductType {
 
 export enum ProductGender {
   MEN = 'men',
-  WOMEN = 'women',
-  UNISEX = 'unisex',
 }
 
 @Entity('products')
@@ -44,7 +42,7 @@ export class Product {
   @Column({ type: 'enum', enum: ProductType })
   type: ProductType;
 
-  @Column({ type: 'enum', enum: ProductGender, default: ProductGender.UNISEX })
+  @Column({ type: 'enum', enum: ProductGender, default: ProductGender.MEN })
   gender: ProductGender;
 
   @Column({ type: 'simple-array', nullable: true })

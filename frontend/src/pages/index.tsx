@@ -15,8 +15,7 @@ import SeoHead from '../components/seo/SeoHead';
 import { buildOrganizationSchema, buildWebsiteSchema } from '../lib/seo';
 
 // Assets
-
-import HeroSection from '@/components/Hero/Hero';
+import HeroSection from '@/components/Hero/Hero_1';
 import CategoriesBanners from '@/components/Categories & Banners/Categories&Banners';
 
 export default function HomePage() {
@@ -26,15 +25,17 @@ export default function HomePage() {
 
   useEffect(() => {
     productsApi.getFeatured()
-      .then((res) => setFeatured(res.data))
+      .then((res) => {
+        // تأمين جلب البيانات زي ما عملنا في صفحة المنتجات
+        const data = res.data?.products || res.data?.items || res.data || [];
+        setFeatured(Array.isArray(data) ? data : []);
+      })
       .catch((err) => {
         console.error('Failed to fetch featured products:', err);
         setError(true);
       })
       .finally(() => setLoading(false));
   }, []);
-
-
 
   return (
     <>
@@ -47,11 +48,10 @@ export default function HomePage() {
       <main className="min-h-screen bg-white">
 
         {/* 1. Hero Section */}
-{/* Hero Section - Responsive (Mobile, Tablet, Desktop) */}
-<HeroSection/>
+        <HeroSection/>
 
         {/* 2. Categories & Banners Section */}
-<CategoriesBanners/>
+        <CategoriesBanners/>
 
         {/* 3. New Arrivals / Featured Products */}
         <section className="py-12 bg-white max-w-7xl mx-auto px-6">
@@ -68,7 +68,7 @@ export default function HomePage() {
 
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[...Array(4)].map((_, i) => (
+              {[...new Array(4)].map((_, i) => (
                 <div key={i} className="bg-gray-100 animate-pulse aspect-[3/4] rounded-lg" />
               ))}
             </div>
@@ -78,8 +78,9 @@ export default function HomePage() {
             </p>
           ) : featured.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {/* التعديل هنا: استخدام {...p} بدلاً من product={p} */}
               {featured.slice(0, 4).map((p: any) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard key={p.id} {...p} />
               ))}
             </div>
           ) : (
@@ -92,7 +93,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between mb-8">
             <h2 className="font-brand font-black text-2xl text-black">BEST SELLERS</h2>
             <Link
-              href="/best-sellers"
+              href="/products" // عدلت دي لتشير لصفحة المنتجات عشان مفيش صفحة best-sellers حالياً
               className="group flex items-center gap-2 text-sm font-semibold text-black hover:text-[#C8A97E] transition-colors uppercase"
             >
               VIEW ALL
@@ -102,40 +103,11 @@ export default function HomePage() {
 
           {!loading && !error && featured.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {/* التعديل هنا: استخدام {...p} بدلاً من product={p} */}
               {featured.slice(0, 4).reverse().map((p: any) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard key={p.id} {...p} />
               ))}
             </div>
-          )}
-           <div className="flex items-end justify-between mb-8">
-            <h2 className="font-brand font-black text-2xl text-black">NEW ARRIVALS</h2>
-            <Link
-              href="/products"
-              className="group flex items-center gap-2 text-sm font-semibold text-black hover:text-[#C8A97E] transition-colors uppercase"
-            >
-              VIEW ALL
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-            </Link>
-          </div>
-
-          {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="bg-gray-100 animate-pulse aspect-[3/4] rounded-lg" />
-              ))}
-            </div>
-          ) : error ? (
-            <p className="text-center text-red-500 py-12">
-              Failed to load products. Please try again.
-            </p>
-          ) : featured.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {featured.slice(0, 4).map((p: any) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-black/50 py-12">No products available.</p>
           )}
         </section>
 

@@ -2,7 +2,6 @@ import {
   Injectable, CanActivate, ExecutionContext, ForbiddenException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { JwtAuthGuard } from './jwt-auth.guard';
 
 // Decorator to mark routes as admin-only
 export const AdminOnly = () => (target: any, key: string, descriptor: PropertyDescriptor) => {
