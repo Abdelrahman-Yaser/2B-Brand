@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL:  'http://localhost:3001/api',
+  baseURL:  'https://2b-brand-0a82f.containers.snapdeploy.app/api',
   timeout: 10000,
 });
 

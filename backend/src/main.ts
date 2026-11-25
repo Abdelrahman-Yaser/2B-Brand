@@ -7,28 +7,28 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: [
+      process.env.FRONTEND_URL?.replace(/\/$/, ''),
+      'http://localhost:3000',
+    ].filter(Boolean),
     credentials: true,
   });
 
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-
   app.setGlobalPrefix('api');
 
-  const config = new DocumentBuilder()
-    .setTitle(' API')
-    .setDescription(' Fashion Store API — كوتشي | تيشرتات | بناطيل')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
+  if (process.env.NODE_ENV !== 'production') {
+    const config = new DocumentBuilder()
+      .setTitle('API')
+      .setDescription('Fashion Store API')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, config));
+  }
 
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
-
-  const port = process.env.PORT || 3001;
-  await app.listen(port);
-  console.log(`\n✦  Backend running on http://localhost:${port}`);
-  console.log(`✦ Swagger docs: http://localhost:${port}/api/docs\n`);
+  const port = process.env.PORT || 4000;
+  await app.listen(port, '0.0.0.0');
+  console.log(`Backend running on port ${port}`);
 }
-
 bootstrap();

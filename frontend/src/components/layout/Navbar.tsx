@@ -79,12 +79,20 @@ export default function Navbar() {
   const closeMobileMenu = () => {
     setMobileOpen(false);
   };
-
+// 
   const handleMobileCart = () => {
     openCart();
     closeMobileMenu();
   };
-
+// دالة لاستخراج أول حرفين من اسم المستخدم
+  const getUserInitials = (name) => {
+    if (!name) return 'U'; // حرف افتراضي لو مفيش اسم
+    const nameArray = name.trim().split(' ');
+    if (nameArray.length >= 2) {
+      return (nameArray[0][0] + nameArray[1][0]).toUpperCase();
+    }
+    return nameArray[0].substring(0, 2).toUpperCase();
+  };
   // 💡 دالة تغيير اللغة
   const toggleLanguage = () => {
     const nextLocale = router.locale === 'ar' ? 'en' : 'ar';
@@ -183,7 +191,7 @@ export default function Navbar() {
                 onClick={toggleLanguage}
                 className="text-xs font-bold text-dark-700 border border-gray-300 px-2.5 py-1 rounded hover:text-gold-500 hover:border-gold-500 transition-colors"
               >
-                {router.locale === 'ar' ? 'EN' : ''}
+                {router.locale === 'ar' ? 'EN' : 'ع'}
               </button>
 
               {/* Search */}
@@ -232,12 +240,19 @@ export default function Navbar() {
               )}
 
               {/* ACCOUNT */}
+  {/* ACCOUNT */}
               <Link
                 href={user ? '/account' : '/auth/login'}
-                className="text-dark-700 hover:text-gold-500 transition-colors"
+                className="text-dark-700 hover:text-gold-500 transition-colors flex items-center justify-center"
                 aria-label={user ? 'Account' : 'Login'}
               >
-                <User size={18} />
+                {user ? (
+                  <div className="w-6 h-6 rounded-full bg-dark-900 text-white flex items-center justify-center text-[10px] font-bold tracking-wider hover:bg-gold-500 transition-colors">
+                    {getUserInitials(user.name)}
+                  </div>
+                ) : (
+                  <User size={18} />
+                )}
               </Link>
 
               {/* CART */}
@@ -259,17 +274,25 @@ export default function Navbar() {
           </div>
 
           {/* ========== MOBILE RIGHT: Account + Cart ========== */}
+{/* ========== MOBILE RIGHT: Account + Cart ========== */}
           <div className="flex md:hidden items-center gap-4">
             <Link
               href={user ? '/account' : '/auth/login'}
-              className="text-dark-700"
+              className="text-dark-700 flex items-center justify-center"
               aria-label={user ? 'Account' : 'Login'}
               onClick={closeMobileMenu}
             >
-              <User size={22} />
+              {user ? (
+                <div className="w-7 h-7 rounded-full bg-dark-900 text-white flex items-center justify-center text-[11px] font-bold tracking-wider">
+                  {getUserInitials(user.name)}
+                </div>
+              ) : (
+                <User size={22} />
+              )}
             </Link>
 
             <button
+
               type="button"
               onClick={handleMobileCart}
               className="relative text-dark-700"
