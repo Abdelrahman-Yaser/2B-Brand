@@ -9,11 +9,17 @@ import '../styles/globals.css';
 import Navbar from '../components/layout/Navbar';
 import CartSidebar from '../components/cart/CartSidebar';
 import Footer from '../components/layout/Footer';
-import HeroSection from '@/components/Hero/Hero_2';
-import CategoriesGrid from '@/components/CategoriesGrid/CategoriesGrid';
 
 function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
+
+  useEffect(() => {
+    // يصحّي الباك اند فور فتح أي صفحة، من غير ما نستنى الرد
+    const url = process.env.NEXT_PUBLIC_API_URL;
+    if (url) {
+      fetch(`${url}/health`, { cache: 'no-store' }).catch(() => {});
+    }
+  }, []);
 
   // تغيير اتجاه الصفحة ولغة الـ HTML بناءً على اللغة الحالية
   useEffect(() => {
@@ -27,8 +33,6 @@ function App({ Component, pageProps }: AppProps) {
       <Navbar />
       <CartSidebar />
       <Component {...pageProps} />
-      <CategoriesGrid /> 
-      <HeroSection />
       <Footer />
       <Toaster
         position="top-center"

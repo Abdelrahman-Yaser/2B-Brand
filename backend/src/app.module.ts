@@ -21,8 +21,10 @@ import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { getDatabaseConfig } from './config/database.config';
 import { SuppliersModule } from './modules/suppliers-backend/suppliers.module';
 import { InventoryModule } from './modules/inventory/suppliers.module';
+import { HealthController } from './modules/health/health.controller';
 
 @Module({
+  controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
