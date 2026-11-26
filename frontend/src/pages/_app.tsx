@@ -9,6 +9,7 @@ import '../styles/globals.css';
 import Navbar from '../components/layout/Navbar';
 import CartSidebar from '../components/cart/CartSidebar';
 import Footer from '../components/layout/Footer';
+import InstallPrompt from '@/components/InstallPrompt/InstallPrompt';
 
 function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -33,6 +34,7 @@ function App({ Component, pageProps }: AppProps) {
       <Navbar />
       <CartSidebar />
       <Component {...pageProps} />
+      <InstallPrompt />
       <Footer />
       <Toaster
         position="top-center"

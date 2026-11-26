@@ -1,22 +1,22 @@
+"use client";
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Truck,
-  ShieldCheck,
-  RefreshCw,
-  Headphones
+import { 
+  ArrowRight, 
+  Truck, 
+  ShieldCheck, 
+  RefreshCw, 
+  Headphones 
 } from 'lucide-react';
 import ProductCard from '../components/product/ProductCard';
 import { productsApi } from '../axios/api';
 import SeoHead from '../components/seo/SeoHead';
 import { buildOrganizationSchema, buildWebsiteSchema } from '../lib/seo';
-
+import CategoriesGrid from '../components/CategoriesGrid/CategoriesGrid';
 // Assets
 import HeroSection from '@/components/Hero/Hero_1';
-import HeroSection2 from '@/components/Hero/Hero_2';
 import CategoriesBanners from '@/components/Categories & Banners/Categories&Banners';
-import CategoriesGrid from '@/components/CategoriesGrid/CategoriesGrid';
 
 export default function HomePage() {
   const [featured, setFeatured] = useState<any[]>([]);
@@ -78,6 +78,7 @@ export default function HomePage() {
             </p>
           ) : featured.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {/* التعديل هنا: استخدام {...p} بدلاً من product={p} */}
               {featured.slice(0, 4).map((p: any) => (
                 <ProductCard key={p.id} {...p} />
               ))}
@@ -102,20 +103,15 @@ export default function HomePage() {
 
           {!loading && !error && featured.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {/* التعديل هنا: استخدام {...p} بدلاً من product={p} */}
               {featured.slice(0, 4).reverse().map((p: any) => (
                 <ProductCard key={p.id} {...p} />
               ))}
             </div>
           )}
         </section>
-
-        {/* 5. Categories Grid (انتقل من _app.tsx) */}
-        <CategoriesGrid />
-
-        {/* 6. Hero 2 (انتقل من _app.tsx) */}
-        <HeroSection2 />
-
-        {/* 7. Features Strip */}
+<CategoriesGrid/>
+        {/* 5. Features Strip */}
         <section className="bg-[#FAFAFA] py-12 border-t border-gray-200 mt-12">
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="flex items-center gap-4">

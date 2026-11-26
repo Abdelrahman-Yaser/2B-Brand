@@ -1,15 +1,17 @@
 {
-  "name": " Fashion Store",
+  "id": "/",
+  "name": "2B - Not Just Clothes",
   "short_name": "2B",
-  "icons": [
-    {
-      "src": "/favicon.ico",
-      "sizes": "48x48",
-      "type": "image/x-icon"
-    }
-  ],
-  "theme_color": "#0D0D0D",
-  "background_color": "#FFFFFF",
+  "description": "2B OR NOT TO BE",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "start_url": "/"
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#0D0D0D",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
