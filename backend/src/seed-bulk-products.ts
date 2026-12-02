@@ -70,9 +70,6 @@ async function bootstrap() {
     process.exit(1);
   }
 
-  console.log(`\n📁 لقيت ${categories.length} فئة:`);
-  categories.forEach((c) => console.log(`   - ${c.nameAr} (${c.type} / ${c.gender})`));
-
   // ── 2. تأكد إن كل فئة عندها type معروف عندنا في القوالب ───────────────────
   const validCategories = categories.filter((c) => c.type && NAME_TEMPLATES[c.type]);
 
@@ -83,7 +80,6 @@ async function bootstrap() {
   }
 
   // ── 3. ولّد المنتجات موزّعة بالتساوي على الفئات الصالحة ───────────────────
-  console.log(`\n📦 جاري توليد ${TOTAL_PRODUCTS} منتج على ${validCategories.length} فئة...`);
 
   const perCategory = Math.ceil(TOTAL_PRODUCTS / validCategories.length);
   let createdCount = 0;
@@ -126,13 +122,8 @@ async function bootstrap() {
       await productRepo.save(product);
       createdCount++;
 
-      if (createdCount % 20 === 0) {
-        console.log(`  ... ${createdCount}/${TOTAL_PRODUCTS}`);
-      }
     }
   }
-
-  console.log(`\n✦ خلصنا! اتضاف ${createdCount} منتج على ${validCategories.length} فئة.\n`);
 
   await app.close();
   process.exit(0);

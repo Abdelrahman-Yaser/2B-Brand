@@ -70,8 +70,7 @@ export default function ProductsPage() {
         setProducts(fetchedProducts);
         setTotal(fetchedTotal);
         setTotalPages(fetchedTotalPages);
-        
-        console.log('📦 المنتجات اللي تم جلبها:', fetchedProducts);
+    
       })
       .catch((err) => {
         console.error('❌ خطأ في جلب المنتجات:', err);
