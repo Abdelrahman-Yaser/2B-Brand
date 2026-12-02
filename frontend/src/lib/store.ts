@@ -6,7 +6,6 @@ import { cartApi, authApi } from '../axios/api';
 // ─────────────────────────────────────────────────────────────
 // Auth Store
 // ─────────────────────────────────────────────────────────────
-
 interface JwtPayload {
   sub: string;
   role: string;
@@ -25,22 +24,25 @@ interface AuthState {
   user: User | null;
   token: string | null;
   isLoading: boolean;
+  hasHydrated: boolean;
+
+  restoreSession: () => void;
   login: (email: string, password: string) => Promise<void>;
   register: (data: any) => Promise<void>;
   logout: () => void;
 }
 
-// استخراج الـ role من الـ JWT
+// Extract role from JWT
 const getRoleFromToken = (token: string): string | null => {
   try {
     const decoded = jwtDecode<JwtPayload>(token);
 
-    // التأكد أن التوكن لم ينتهِ
-    if (decoded.exp && decoded.exp * 1000 < Date.now()) {
+    // Reject expired or missing-expiration tokens
+    if (!decoded.exp || decoded.exp * 1000 <= Date.now()) {
       return null;
     }
 
-    return decoded.role ?? null;
+    return decoded.role || null;
   } catch {
     return null;
   }
@@ -48,49 +50,101 @@ const getRoleFromToken = (token: string): string | null => {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
+      // Initial State
       user: null,
       token: null,
       isLoading: false,
+      hasHydrated: false,
 
-      // ─────────────────────────────────────────────────────────
-      // Login
-      // ─────────────────────────────────────────────────────────
+      // ==========================================
+      // Restore Session
+      // ==========================================
 
-      login: async (email, password) => {
-        set({ isLoading: true });
-
+      restoreSession: () => {
         try {
-          const res = await authApi.login({ email, password });
+          const persistedUser = get().user;
 
-          const { user, token } = res.data;
+          const token =
+            typeof window !== 'undefined'
+              ? localStorage.getItem('2B_token')
+              : null;
 
-          // لا نعتمد على role القادم من الـ API
-          // role مصدره الـ JWT
-          const role = getRoleFromToken(token);
+          const role = token
+            ? getRoleFromToken(token)
+            : null;
 
-          // تخزين الـ JWT لاستخدامه مع Axios
-          localStorage.setItem('2B_token', token);
+          if (!persistedUser || !token || !role) {
+            if (typeof window !== 'undefined') {
+              localStorage.removeItem('2B_token');
+            }
+
+            set({
+              user: null,
+              token: null,
+            });
+
+            return;
+          }
 
           set({
-            user: {
-              id: user.id,
-              name: user.name,
-              email: user.email,
-              role: role ?? 'user',
-            },
             token,
-            isLoading: false,
+            user: {
+              ...persistedUser,
+              role,
+            },
           });
-        } catch (err) {
-          set({ isLoading: false });
-          throw err;
+        } catch (error) {
+
+          set({
+            user: null,
+            token: null,
+          });
+        } finally {
+          set({
+            hasHydrated: true,
+          });
         }
       },
 
-      // ─────────────────────────────────────────────────────────
+
+login: async (email, password) => {
+  set({ isLoading: true });
+
+  try {
+    const res = await authApi.login({ email, password });
+
+    const { user, token } = res.data || {};
+
+    const role = token ? getRoleFromToken(token) : null;
+
+    if (!user || !token || !role) {
+      throw new Error('User, token, or role is missing');
+    }
+
+    localStorage.setItem('2B_token', token);
+
+    set({
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role,
+      },
+      token,
+      isLoading: false,
+      hasHydrated: true,
+    });
+  } catch (error) {
+    set({ isLoading: false });
+    throw error;
+  }
+},
+
+
+      // ==========================================
       // Register
-      // ─────────────────────────────────────────────────────────
+      // ==========================================
 
       register: async (data) => {
         set({ isLoading: true });
@@ -100,10 +154,12 @@ export const useAuthStore = create<AuthState>()(
 
           const { user, token } = res.data;
 
-          // role من الـ JWT
           const role = getRoleFromToken(token);
 
-          // تخزين الـ JWT
+          if (!role) {
+            throw new Error('Invalid or expired authentication token');
+          }
+
           localStorage.setItem('2B_token', token);
 
           set({
@@ -111,20 +167,21 @@ export const useAuthStore = create<AuthState>()(
               id: user.id,
               name: user.name,
               email: user.email,
-              role: role ?? 'user',
+              role,
             },
             token,
             isLoading: false,
+            hasHydrated: true,
           });
-        } catch (err) {
+        } catch (error) {
           set({ isLoading: false });
-          throw err;
+          throw error;
         }
       },
 
-      // ─────────────────────────────────────────────────────────
+      // ==========================================
       // Logout
-      // ─────────────────────────────────────────────────────────
+      // ==========================================
 
       logout: () => {
         localStorage.removeItem('2B_token');
@@ -133,6 +190,7 @@ export const useAuthStore = create<AuthState>()(
           user: null,
           token: null,
           isLoading: false,
+          hasHydrated: true,
         });
       },
     }),
@@ -140,8 +198,7 @@ export const useAuthStore = create<AuthState>()(
     {
       name: '2B_auth',
 
-      // فقط البيانات المهمة للمستخدم يتم حفظها
-      // role و token لا يتم حفظهم هنا
+      // Persist only basic user information
       partialize: (state) => ({
         user: state.user
           ? {
@@ -152,56 +209,14 @@ export const useAuthStore = create<AuthState>()(
           : null,
       }),
 
-      // بعد Refresh:
-      // 1. نقرأ الـ token من localStorage
-      // 2. نفك الـ JWT
-      // 3. نستخرج الـ role
-      onRehydrateStorage: () => {
-        return (state) => {
-          if (!state?.user) {
-            return;
-          }
-
-          const token = localStorage.getItem('2B_token');
-
-          // مفيش token
-          if (!token) {
-            useAuthStore.setState({
-              user: null,
-              token: null,
-            });
-
-            return;
-          }
-
-          // استخراج role من JWT
-          const role = getRoleFromToken(token);
-
-          // Token غير صالح أو منتهي
-          if (!role) {
-            localStorage.removeItem('2B_token');
-
-            useAuthStore.setState({
-              user: null,
-              token: null,
-            });
-
-            return;
-          }
-
-          // إعادة بناء user
-          useAuthStore.setState({
-            token,
-            user: {
-              ...state.user,
-              role,
-            },
-          });
-        };
+      // Called after Zustand restores persisted state
+      onRehydrateStorage: () => (state) => {
+        state?.restoreSession();
       },
     }
   )
 );
+
 
 // ─────────────────────────────────────────────────────────────
 // Cart Store

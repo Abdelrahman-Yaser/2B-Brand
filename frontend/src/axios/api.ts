@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const baseURL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
+
 const api = axios.create({
-  baseURL:  'https://2b-brand-0a82f.containers.snapdeploy.app/api',
+  baseURL,
   timeout: 10000,
 });
 
@@ -65,7 +67,6 @@ export const ordersApi = {
   getMyOrders: () => api.get('/orders/my'),
   getOne: (id: string) => api.get(`/orders/${id}`),
 };
-
 export default api;
 
 // Reviews

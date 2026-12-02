@@ -15,29 +15,72 @@ const statusLabels: Record<string, { label: string; color: string }> = {
 };
 
 export default function AccountPage() {
-  const { user, logout } = useAuthStore();
+ const { user, logout, hasHydrated } = useAuthStore();
   const router = useRouter();
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!user) { router.push('/auth/login'); return; }
-    ordersApi.getMyOrders()
-      .then((res) => setOrders(res.data || []))
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [user]);
 
-  const handleLogout = () => {
-    logout();
-    router.push('/');
-    localStorage.removeItem('cart');
-    localStorage.removeItem('wishlist');
-    localStorage.removeItem('2B_auth');
-    localStorage.removeItem('2B_token');
+useEffect(() => {
+  // Wait until Zustand restores the session
+  if (!hasHydrated) return;
+
+  // Redirect only after hydration is complete
+  if (!user) {
+    router.replace('/auth/login?redirect=/account');
+    return;
+  }
+
+  let cancelled = false;
+
+  const loadOrders = async () => {
+    try {
+      setLoading(true);
+
+      const res = await ordersApi.getMyOrders();
+
+      if (!cancelled) {
+        setOrders(res.data || []);
+      }
+    } catch (error) {
+      if (!cancelled) {
+        console.error('Failed to load orders:', error);
+      }
+    } finally {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    }
   };
 
-  if (!user) return null;
+  loadOrders();
+
+  return () => {
+    cancelled = true;
+  };
+
+}, [hasHydrated, user?.id, router]);
+
+const handleLogout = () => {
+  logout();
+  router.replace('/');
+};
+
+if (!hasHydrated || !user) {
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-cream-50">
+      <div className="text-center">
+        <div className="w-8 h-8 border-2 border-gold-400 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+
+        <p className="text-sm text-beige-500">
+          {!hasHydrated
+            ? 'جاري استعادة حسابك...'
+            : 'جاري تحويلك لتسجيل الدخول...'}
+        </p>
+      </div>
+    </main>
+  );
+}
 
   return (
     <main className="min-h-screen bg-cream-50 pt-28 pb-16">

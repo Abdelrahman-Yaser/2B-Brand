@@ -8,8 +8,7 @@ async function bootstrap() {
 
   app.enableCors({
     origin: [
-      process.env.FRONTEND_URL?.replace(/\/$/, ''),
-      'http://localhost:3000',
+      process.env.FRONTEND_URL?.replace(/\/$/, '')
     ].filter(Boolean),
     credentials: true,
   });
@@ -29,6 +28,5 @@ async function bootstrap() {
 
   const port = process.env.PORT || 4000;
   await app.listen(port, '0.0.0.0');
-  console.log(`Backend running on port ${port}`);
 }
 bootstrap();
