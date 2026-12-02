@@ -11,10 +11,8 @@ import AdminReviewsTab from '../../components/admin/AdminReviewsTab';
 import AdminCouponsTab from '../../components/admin/AdminCouponsTab';
 import AdminProductsTable from '../admin/AdminProductsTable';
 import AdminProductForm from '../admin/AdminProductForm';
-import SuppliersPage from './SuppliersPage/suppliersPage'
 export default function AdminPage() {
-  const { user } = useAuthStore();
-  const router = useRouter();
+  const { user, hasHydrated } = useAuthStore();
   const [products, setProducts] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -24,11 +22,13 @@ export default function AdminPage() {
   const [showForm, setShowForm] = useState(false);
   const [editProduct, setEditProduct] = useState<any>(null);
 
-  useEffect(() => {
-    if (!user) { router.push('/auth/login'); return; }
-    if (user.role !== 'admin') { router.push('/'); return; }
+useEffect(() => {
+  if (!hasHydrated) return;
+
+  if (user?.role === 'admin') {
     loadData();
-  }, [user]);
+  }
+}, [hasHydrated, user?.role]);
 
   const loadData = async () => {
     setLoading(true);

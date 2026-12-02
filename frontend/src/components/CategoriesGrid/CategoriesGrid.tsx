@@ -51,23 +51,13 @@ export default function CategoriesGrid({
   smallTopCard = DEFAULT_SMALL_TOP_CARD,
   smallBottomCard = DEFAULT_SMALL_BOTTOM_CARD,
 }: CategoriesGridProps) {
-    console.log('🔥 CategoriesGrid is rendering');
 
-  console.log('IMAGE URLS:', {
-    top: smallTopCard.imageUrl,
-    bottom: smallBottomCard.imageUrl,
-    large: largeCard.imageUrl,
-  });
+
   const topSrc = getSafeImageUrl(smallTopCard.imageUrl, DEFAULT_SMALL_TOP_CARD.imageUrl!);
   const bottomSrc = getSafeImageUrl(smallBottomCard.imageUrl, DEFAULT_SMALL_BOTTOM_CARD.imageUrl!);
   const largeSrc = getSafeImageUrl(largeCard.imageUrl, DEFAULT_LARGE_CARD.imageUrl!);
 
 
-console.log('CategoriesGrid Images:', {
-  topSrc,
-  bottomSrc,
-  largeSrc,
-});
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-6 py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">

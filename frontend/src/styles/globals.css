@@ -1,4 +1,6 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,23 +15,49 @@
   --text-muted: #7C6840;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html {
   scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+
   background-color: var(--cream-light);
   color: var(--text-dark);
   font-family: 'Tajawal', system-ui, sans-serif;
   direction: rtl;
 }
 
+#__next {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 /* Luxury scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #FFF9F0; }
-::-webkit-scrollbar-thumb { background: #D4B87A; border-radius: 3px; }
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4B87A;
+  border-radius: 3px;
+}
 
 /* Gold divider */
 .gold-divider {
@@ -41,15 +69,17 @@ body {
 .btn-luxury {
   @apply bg-gold-500 text-cream-50 px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
 }
+
 .btn-luxury:hover {
   @apply bg-gold-600 shadow-lg;
   transform: translateY(-1px);
 }
 
-.min-h-screen bg text-white {
+.min-h-screen.bg.text-white {
   @apply border border-gold-500 text-gold-500 px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
 }
-.bg-black text-white:hover {
+
+.bg-black.text-white:hover {
   @apply bg-gold-500 text-cream-50;
 }
 
@@ -57,6 +87,7 @@ body {
 .product-card {
   @apply transition-all duration-500;
 }
+
 .product-card:hover {
   transform: translateY(-4px);
 }
@@ -68,11 +99,29 @@ body {
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
