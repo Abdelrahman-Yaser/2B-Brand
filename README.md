@@ -1,6 +1,5 @@
 # ✦  Fashion Store
-
-متجر ملابس أونلاين راقي — كوتشي · تيشرتات · بناطيل (رجالي و )
+Upscale online clothing store: sneakers, T-shirts, and trousers.
 
 ## Stack
 
